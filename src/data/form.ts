@@ -6,7 +6,7 @@ import arrow from '../assets/icons/arrow-up.svg';
 
 export default {
   // Google Apps Script: таблиця «Заявки» + Telegram
-  endpoint: 'https://script.google.com/macros/s/AKfycbznGCC5mfEeC-cZx4QGq4oXYpkWuFN0vlDmJnY5qsAZ6p7Xf_a3k0w8eOcblh-qZgqk/exec',
+  endpoint: 'https://script.google.com/macros/s/AKfycbxTFc0TYAQTWtboqgmYA1dS7Qo-AEnObZMaA-B7esP35-eIXlAdTr-V4tyJP3SGtH86/exec',
   thanksHref: withBase('/thanks/'),
   sources: { popup: 'Попап', contacts: 'Контакти' }, // назви для таблиці
   closeLabel: 'Close form',
