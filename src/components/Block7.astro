@@ -1,0 +1,111 @@
+---
+import { Image } from 'astro:assets';
+import LeadForm from './ui/LeadForm.astro';
+import contact from '../data/contact';
+---
+
+<Image class="banner" data-reveal src={contact.banner.src} alt={contact.banner.alt} widths={[960, 1920, 2560]} sizes="100vw" />
+
+<section class="contact" id="contact">
+  <div class="contact__info">
+    <h2 class="contact__title h1">
+      {contact.title.map((part) => <span class:list={['contact__line', { 'contact__accent': 'accent' in part }]}>{part.text}</span>)}
+    </h2>
+    <p class="contact__text subtitle">{contact.text}</p>
+
+    <dl class="contact__list">
+      {contact.contacts.map((c) => (
+        <div class="contact__row body">
+          <dt>{c.label}</dt>
+          <dd>
+            {c.href
+              ? <a class="link" href={c.href} target={c.external ? '_blank' : undefined} rel={c.external ? 'noopener' : undefined}>{c.value}</a>
+              : c.value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+
+  <div class="contact__form" data-reveal>
+    <LeadForm />
+  </div>
+</section>
+
+<style>
+  /* Банер: 16:9 на мобільних, 21:9 на desktop */
+  .banner {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--banner-ratio);
+    object-fit: cover;
+  }
+
+  .contact {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-brand);
+  }
+
+  .contact__info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-40);
+    padding: var(--space-40) var(--container-padding);
+    color: var(--color-100);
+  }
+
+  .contact__title {
+    color: var(--color-500);
+    text-transform: uppercase;
+  }
+  /* «Let's talk about» — завжди один рядок, «your renovation» — другий */
+  .contact__line { display: block; }
+  .contact__line:first-child { white-space: nowrap; }
+  .contact__accent { color: var(--color-100); }
+
+  .contact__text { max-width: var(--cta-text-width); }
+
+  .contact__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-20);
+    padding-top: var(--space-20);
+    border-top: 1px solid var(--divider-light);
+  }
+
+  .contact__row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-20);
+    padding-bottom: var(--space-20);
+    border-bottom: 1px solid var(--divider-light);
+  }
+  .contact__row dt { white-space: nowrap; }
+  .contact__row dd { margin: 0; text-align: right; }
+  .contact__row a { color: var(--color-100); text-decoration: none; }
+
+  .contact__form {
+    display: flex;
+    align-items: center;
+    padding: var(--space-40) var(--container-padding);
+    background: var(--color-100);
+  }
+
+  @media (min-width: 1024px) {
+    /* Дві рівні половини: інфо — від краю до краю з полями 60, форма — біла половина */
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .contact__info {
+      justify-content: center;
+      padding: var(--section-padding) var(--container-padding);
+    }
+
+    .contact__form { padding: var(--section-padding) var(--container-padding); }
+  }
+</style>

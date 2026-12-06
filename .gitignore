@@ -1,0 +1,19 @@
+# Залежності
+node_modules/
+
+# Збірка
+dist/
+.astro/
+
+# Змінні середовища
+.env
+.env.*
+!.env.example
+
+# Логи та системні файли
+*.log
+.DS_Store
+Thumbs.db
+
+# Локальні налаштування
+.claude/settings.local.json

@@ -1,0 +1,158 @@
+<!--
+  Анімації при скролі (GSAP ScrollTrigger + SplitText):
+  h1 / .h1          — рядки виїжджають вгору з-під маски;
+  інший текст у main — поява по словах (крім кнопок, посилань і вмісту [data-reveal]);
+  data-reveal       — блок з'являється сам;
+  data-reveal-group — дочірні елементи (картки) по черзі, з верхнього лівого кута до нижнього правого;
+  data-counter      — число рахує від 0.
+  При prefers-reduced-motion: reduce — без анімацій.
+-->
+
+<style is:global>
+  /* Ховаємо до анімації лише коли є JS і рух дозволено — без «блимання» на першому екрані */
+  @media (prefers-reduced-motion: no-preference) {
+    .js [data-reveal]:not([data-revealed]),
+    .js [data-reveal-group] > :not([data-revealed]),
+    .js main :is(h1, h2, h3, p, li, dt, dd, blockquote, .h1, .h2, .subtitle, .body, .caption):not(
+      [data-revealed], [data-counter], [data-field], a, button, a *, button *, [data-field] *, [data-reveal] *
+    ) { opacity: 0; }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { SplitText } from 'gsap/SplitText';
+
+  const SHIFT = 30;            // px, зсув блоків знизу
+  const DURATION = 0.6;        // с
+  const STAGGER = 0.1;         // с, затримка між картками
+  const MASK_DURATION = 0.8;   // с, рядок заголовка
+  const LINE_STAGGER = 0.1;    // с, між рядками заголовка
+  const WORD_STAGGER = 0.03;   // с, між словами
+  const WORDS_MAX = 0.8;       // с, найдовша черга слів (довгі абзаци)
+  const COUNTER_DURATION = 1.5;
+  const START = 'top 90%';
+
+  // Має збігатися із селектором у стилях вище
+  const HEADING = 'h1, .h1';
+  const TEXT = 'h1, h2, h3, p, li, dt, dd, blockquote, .h1, .h2, .subtitle, .body, .caption';
+  const SKIP = '[data-counter], [data-field], a, button, a *, button *, [data-field] *, [data-reveal] *';
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!reduced) {
+    gsap.registerPlugin(ScrollTrigger, SplitText);
+
+    const done = (el: Element) => el.setAttribute('data-revealed', '');
+    const once = (el: Element, onEnter: () => void) =>
+      ScrollTrigger.create({ trigger: el, start: START, once: true, onEnter });
+
+    // Приховані зараз елементи (Show more тощо) не анімуємо — з'являться як є
+    const visible = (els: Element[]) =>
+      els.filter((el) => {
+        if (el.closest('[hidden]')) { done(el); return false; }
+        return true;
+      });
+
+    const reveal = (els: Element[], stagger: gsap.StaggerVars | number = 0) => {
+      els.forEach(done);
+      gsap.fromTo(
+        els,
+        { opacity: 0, y: SHIFT },
+        { opacity: 1, y: 0, duration: DURATION, stagger, ease: 'power2.out', clearProps: 'opacity,transform' },
+      );
+    };
+
+    // Окремі блоки
+    visible(gsap.utils.toArray<Element>('[data-reveal]')).forEach((el) => once(el, () => reveal([el])));
+
+    // Сітки: картки, що входять в екран разом, — хвилею від верхнього лівого кута
+    document.querySelectorAll('[data-reveal-group]').forEach((group) => {
+      const items = visible(Array.from(group.children));
+      if (items.length) {
+        ScrollTrigger.batch(items, {
+          start: START,
+          once: true,
+          onEnter: (batch) => reveal(batch, { each: STAGGER, grid: 'auto', from: 'start' }),
+        });
+      }
+    });
+
+    // Лічильники: 0 → значення, префікс/суфікс ("years", "+", "%") лишаються
+    document.querySelectorAll<HTMLElement>('[data-counter]').forEach((el) => {
+      const text = el.textContent ?? '';
+      const match = text.match(/\d+/);
+      if (!match || match.index === undefined) return;
+      const before = text.slice(0, match.index);
+      const after = text.slice(match.index + match[0].length);
+      const n = { value: 0 };
+      el.textContent = `${before}0${after}`;
+      once(el, () =>
+        gsap.to(n, {
+          value: Number(match[0]),
+          duration: COUNTER_DURATION,
+          ease: 'power1.out',
+          onUpdate: () => { el.textContent = `${before}${Math.round(n.value)}${after}`; },
+        }),
+      );
+    });
+
+    // Текст ділимо після завантаження шрифтів — щоб рядки були правильні
+    document.fonts.ready.then(() => {
+      const all = visible(gsap.utils.toArray<HTMLElement>(`main :is(${TEXT})`).filter((el) => !el.matches(SKIP)));
+      const set = new Set<Element>(all);
+
+      // Вкладений текст (dt/dd у рядку контактів тощо) анімується разом із батьківським.
+      // Позначаємо його до розбиття, інакше split.revert() поверне його прихованим
+      const roots = all.filter((el) => {
+        for (let p = el.parentElement; p; p = p.parentElement) {
+          if (set.has(p)) { done(el); return false; }
+        }
+        return true;
+      });
+
+      roots.forEach((el) => {
+        if (el.matches(HEADING)) {
+          // Маска: рядки виїжджають вгору
+          const split = SplitText.create(el, { type: 'lines', mask: 'lines' });
+          gsap.set(split.lines, { yPercent: 100 });
+          done(el);
+          once(el, () =>
+            gsap.to(split.lines, {
+              yPercent: 0,
+              duration: MASK_DURATION,
+              stagger: LINE_STAGGER,
+              ease: 'power3.out',
+              onComplete: () => split.revert(),
+            }),
+          );
+        } else {
+          // По словах. Без revert: повернення розмітки після анімації давало стрибок тексту
+          const split = SplitText.create(el, { type: 'words', tag: 'span' });
+          gsap.set(split.words, { display: 'inline-block', opacity: 0, yPercent: 50 });
+          done(el);
+          once(el, () =>
+            gsap.to(split.words, {
+              opacity: 1,
+              yPercent: 0,
+              duration: DURATION,
+              stagger: Math.min(WORD_STAGGER, WORDS_MAX / split.words.length),
+              ease: 'power2.out',
+              clearProps: 'opacity,transform',
+            }),
+          );
+        }
+      });
+
+      ScrollTrigger.refresh();
+    });
+
+    // Висота сторінки змінюється (Show more, акордеони, картинки) — перерахувати тригери
+    let timer = 0;
+    new ResizeObserver(() => {
+      clearTimeout(timer);
+      timer = window.setTimeout(() => ScrollTrigger.refresh(), 150);
+    }).observe(document.body);
+  }
+</script>

@@ -1,0 +1,92 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+  item: {
+    kind: string;
+    extra?: boolean;
+    photo: ImageMetadata;
+    cover?: ImageMetadata;
+    youtubeId?: string;
+    quote?: string;
+    author: string;
+  };
+  playIcon: ImageMetadata;
+  playLabel: string;
+}
+const { item, playIcon, playLabel } = Astro.props;
+---
+
+<!-- VideoTestimonial / TextTestimonial з UI Kit -->
+<article class:list={['review', `review--${item.kind}`]} data-extra={item.extra ? '' : undefined} hidden={item.extra}>
+  <div class="review__content">
+    <Image class="review__photo" src={item.photo} alt="" widths={[480, 960]} sizes="(min-width: 1024px) 25vw, 100vw" />
+
+    {item.kind === 'video' && item.cover && (
+      <button class="review__video" type="button" data-open-video={item.youtubeId} aria-label={playLabel}>
+        <Image class="review__photo" src={item.cover} alt="" widths={[480, 960]} sizes="(min-width: 1024px) 25vw, 100vw" />
+        <img class="review__play" src={playIcon.src} width={playIcon.width} height={playIcon.height} alt="" />
+      </button>
+    )}
+
+    {item.quote && <blockquote class="review__quote subtitle">{item.quote}</blockquote>}
+  </div>
+  <p class="review__author body">{item.author}</p>
+</article>
+
+<style>
+  .review {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-20);
+    min-width: 0;
+    padding: var(--space-20);
+    background: var(--color-100);
+  }
+  .review[hidden] { display: none; }
+
+  .review__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-20);
+  }
+
+  .review__photo {
+    width: 100%;
+    height: auto; /* інакше атрибут height від <Image> ламає 16:9 */
+    aspect-ratio: var(--media-ratio);
+    object-fit: cover;
+  }
+
+  .review__video {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+  }
+
+  .review__play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--play-size);
+    height: var(--play-size);
+    transform: translate(-50%, -50%);
+    transition: transform var(--duration);
+  }
+  .review__video:hover .review__play { transform: translate(-50%, -50%) scale(1.1); }
+  .review__video:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+
+  .review__quote {
+    margin: 0;
+    padding-left: var(--space-10);
+    border-left: var(--line-thick) solid var(--color-brand);
+  }
+
+  .review__author {
+    max-width: var(--author-width);
+    color: var(--color-400);
+  }
+  .review--video .review__author { max-width: none; }
+</style>

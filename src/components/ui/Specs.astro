@@ -1,0 +1,80 @@
+---
+import Tag from './Tag.astro';
+
+interface Props {
+  project: { type: string; timeline: string; budget: string; title: string; scope: string };
+  labels: { type: string; timeline: string; budget: string; scope: string };
+}
+const { project, labels } = Astro.props;
+const rows = [
+  ['type', labels.type, project.type.toLowerCase()],
+  ['timeline', labels.timeline, project.timeline],
+  ['budget', labels.budget, project.budget],
+];
+---
+
+<!-- Specs з UI Kit. data-field — поля, які оновлює скрипт блоку -->
+<div class="specs">
+  <div class="specs__top">
+    <Tag variant="light"><span data-field="type-tag">{project.type}</span></Tag>
+    <h3 class="h2" data-field="title">{project.title}</h3>
+    <dl class="specs__list">
+      {rows.map(([key, label, value]) => (
+        <div class="specs__row body" data-row={key} hidden={!value}>
+          <dt>{label}</dt>
+          <dd data-field={key}>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+  <div class="specs__scope">
+    <p class="subtitle">{labels.scope}</p>
+    <p class="specs__scope-text body" data-field="scope">{project.scope}</p>
+  </div>
+</div>
+
+<style>
+  .specs {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-40);
+    padding: var(--space-20);
+    background: var(--color-100);
+  }
+
+  .specs__top {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-20);
+  }
+
+  .specs__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+    align-self: stretch;
+    padding-top: var(--space-10);
+    border-top: 1px solid var(--color-300);
+  }
+
+  .specs__row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-20);
+    padding-bottom: var(--space-10);
+    border-bottom: 1px solid var(--color-300);
+  }
+  .specs__row[hidden] { display: none; }
+  .specs__row dt { color: var(--color-400); white-space: nowrap; }
+  .specs__row dd { margin: 0; text-align: right; }
+
+  .specs__scope {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+  }
+  .specs__scope-text { max-width: var(--text-max-width); }
+</style>

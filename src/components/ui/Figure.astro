@@ -1,0 +1,27 @@
+---
+interface Props {
+  value: string;
+  label: string;
+}
+const { value, label } = Astro.props;
+---
+
+<div class="figure">
+  <p class="figure__value h2" data-counter>{value}</p>
+  <p class="figure__label body">{label}</p>
+</div>
+
+<style>
+  /* Figure з UI Kit */
+  .figure {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-20);
+    height: 100%;
+    padding: var(--space-20);
+    background: var(--color-200);
+  }
+
+  .figure__value { color: var(--color-brand); }
+</style>

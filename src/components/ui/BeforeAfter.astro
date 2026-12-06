@@ -1,0 +1,101 @@
+---
+interface Props {
+  before: string;
+  after: string;
+  labels: { before: string; after: string; sliderLabel: string };
+  dragIcon: ImageMetadata;
+}
+const { before, after, labels, dragIcon } = Astro.props;
+---
+
+<!-- Порівняння до/після з ComparisonSlider з UI Kit -->
+<div class="compare" style="--pos: 50%">
+  <img class="compare__img" data-before src={before} alt={labels.before} />
+  <img class="compare__img compare__img--after" data-after src={after} alt={labels.after} />
+
+  <div class="compare__labels subtitle" aria-hidden="true">
+    <span>{labels.before}</span><span>{labels.after}</span>
+  </div>
+
+  <div class="compare__handle" aria-hidden="true">
+    <span class="compare__pointer">
+      <img src={dragIcon.src} width={dragIcon.width} height={dragIcon.height} alt="" />
+    </span>
+  </div>
+
+  <input class="compare__range" type="range" min="0" max="100" value="50" aria-label={labels.sliderLabel} />
+</div>
+
+<style>
+  .compare {
+    position: relative;
+    aspect-ratio: var(--media-ratio);
+    overflow: hidden;
+    user-select: none;
+  }
+
+  .compare__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .compare__img--after { clip-path: inset(0 0 0 var(--pos)); }
+
+  .compare__labels {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-20);
+    color: var(--color-100);
+    background: linear-gradient(to bottom, transparent, var(--overlay-popup));
+    pointer-events: none;
+  }
+
+  .compare__handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    width: var(--line-thick);
+    background: var(--color-brand);
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  .compare__pointer {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--icon-button-size);
+    height: var(--icon-button-size);
+    border-radius: var(--radius-full);
+    background: var(--color-brand);
+    transform: translate(-50%, -50%);
+  }
+
+  /* Невидимий повзунок на всю площу — перетягування мишею, пальцем і клавіатурою */
+  .compare__range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+  }
+  .compare:has(.compare__range:focus-visible) .compare__pointer { outline: 2px solid var(--color-100); }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.compare').forEach((el) => {
+    const range = el.querySelector<HTMLInputElement>('.compare__range')!;
+    range.addEventListener('input', () => el.style.setProperty('--pos', `${range.value}%`));
+  });
+</script>

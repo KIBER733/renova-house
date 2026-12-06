@@ -1,0 +1,30 @@
+---
+interface Props {
+  href: string;
+  label: string;
+  icon: any; // SVG-імпорт
+}
+const { href, label, icon } = Astro.props;
+const Icon = icon;
+---
+
+<!-- SocialButton з UI Kit: біла іконка → бренд при наведенні й натисканні -->
+<a class="social" href={href} aria-label={label} target="_blank" rel="noopener">
+  <Icon class="social__icon" aria-hidden="true" />
+</a>
+
+<style>
+  .social {
+    display: flex;
+    color: var(--color-100);
+    transition: color var(--duration);
+  }
+  .social:hover,
+  .social:active { color: var(--color-brand); }
+  .social:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+
+  .social__icon {
+    width: var(--icon-size);
+    height: var(--icon-size);
+  }
+</style>

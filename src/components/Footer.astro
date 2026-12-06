@@ -1,0 +1,139 @@
+---
+import SocialButton from './ui/SocialButton.astro';
+import footer from '../data/footer';
+---
+
+<footer class="footer container">
+  <div class="footer__grid" data-reveal>
+    <nav class="footer__nav">
+      {footer.links.map((l) => <a class="footer__link link" href={l.href}>{l.label}</a>)}
+    </nav>
+
+    <div class="footer__social">
+      {footer.social.map((s) => <SocialButton href={s.href} label={s.label} icon={s.icon} />)}
+    </div>
+
+    <div class="footer__contacts">
+      <a class="footer__phone subtitle link" href={footer.phone.href}>{footer.phone.label}</a>
+      <a class="footer__link link" href={footer.email.href}>{footer.email.label}</a>
+    </div>
+
+    <p class="footer__meta caption">{footer.copyright}</p>
+    <a class="footer__link link footer__privacy" href={footer.privacy.href}>{footer.privacy.label}</a>
+    <a class="footer__developer caption link" href={footer.developer.href} target="_blank" rel="noopener">{footer.developer.label}</a>
+  </div>
+
+  <p class="footer__brand" aria-hidden="true">{footer.brand}</p>
+</footer>
+
+<style>
+  .footer {
+    overflow: hidden;
+    padding-top: var(--space-40);
+    background: var(--color-500);
+    color: var(--color-100);
+  }
+
+  /* Mobile: колонка по центру; порядок і відступи — як у макеті */
+  .footer__grid {
+    position: relative;
+    z-index: 1; /* над написом Renova House */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer__nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-20);
+  }
+
+  .footer__contacts { order: 1; margin-top: var(--space-40); }
+  .footer__social { order: 2; margin-top: var(--space-20); }
+  .footer__privacy { order: 3; margin-top: var(--space-40); text-decoration: underline; }
+  .footer__meta { order: 4; margin-top: var(--space-20); }
+  .footer__developer { order: 5; margin-top: var(--space-10); }
+
+  .footer__link {
+    font-size: var(--nav-size);
+    line-height: var(--nav-lh);
+  }
+
+
+  .footer__social {
+    display: flex;
+    gap: var(--space-20);
+  }
+
+
+  .footer__contacts {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-10);
+  }
+
+  .footer__phone { color: var(--color-brand); }
+
+  .footer__meta { color: var(--color-300); }
+
+  /* Великий напис, обрізаний знизу */
+  .footer__brand {
+    position: relative;
+    z-index: 0;
+    margin-top: var(--space-20);
+    margin-bottom: -0.1em;
+    user-select: none;
+    pointer-events: none;
+    font-family: var(--font-heading);
+    font-size: var(--footer-brand-size);
+    line-height: var(--h1-lh);
+    letter-spacing: var(--h1-ls);
+    color: var(--color-400);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 1024px) {
+    .footer { padding-top: var(--space-80); }
+
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      justify-items: center;
+      align-items: center;
+      gap: var(--space-40);
+      text-align: left;
+    }
+
+    .footer__nav {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: var(--space-20) var(--space-40);
+    }
+
+    .footer__contacts,
+    .footer__social,
+    .footer__privacy,
+    .footer__meta,
+    .footer__developer {
+      order: 0;
+      margin-top: 0;
+    }
+    .footer__privacy { text-decoration: none; }
+    .footer__brand { margin-top: 0; }
+
+    .footer__nav,
+    .footer__meta:first-of-type { justify-self: start; }
+
+    .footer__contacts,
+    .footer__developer {
+      justify-self: end;
+      align-items: flex-end;
+      text-align: right;
+    }
+  }
+</style>

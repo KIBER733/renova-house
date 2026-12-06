@@ -1,0 +1,93 @@
+---
+interface Props {
+  count: number;
+  /** light — точки на світлому фоні, dark — на темному */
+  tone?: 'light' | 'dark';
+}
+const { count, tone = 'light' } = Astro.props;
+---
+
+<!-- Mobile: перший дочірній елемент (сітка карток) стає каруселлю + Bullets з UI Kit. Desktop — звичайна сітка -->
+<div class:list={['carousel', `carousel--${tone}`]} data-carousel>
+  <slot />
+  <div class="carousel__dots" aria-hidden="true">
+    {Array.from({ length: count }, (_, i) => <button class="carousel__dot" type="button" tabindex="-1" data-active={i === 0 ? '' : undefined}></button>)}
+  </div>
+</div>
+
+<style>
+  .carousel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-20);
+  }
+
+  /* Трек на всю ширину екрана, картка — на ширину контейнера */
+  .carousel > :global(:first-child) {
+    display: flex;
+    margin-inline: calc(var(--container-padding) * -1);
+    padding-inline: var(--container-padding);
+    scroll-padding-inline: var(--container-padding);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .carousel > :global(:first-child)::-webkit-scrollbar { display: none; }
+  .carousel > :global(:first-child > *) {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+  }
+
+  .carousel__dots {
+    display: flex;
+    justify-content: center;
+    gap: var(--dot-size);
+  }
+
+  .carousel__dot {
+    width: var(--space-10);
+    height: var(--space-10);
+    padding: 0;
+    border: 1px solid var(--color-300);
+    transition: background-color var(--duration), border-color var(--duration);
+  }
+  .carousel--dark .carousel__dot { border-color: var(--color-400); }
+  .carousel__dot[data-active] {
+    background: var(--color-brand);
+    border-color: var(--color-brand);
+  }
+
+  @media (min-width: 1024px) {
+    .carousel { display: contents; }
+
+    .carousel > :global(:first-child) {
+      display: grid;
+      margin-inline: 0;
+      padding-inline: 0;
+      overflow: visible;
+    }
+
+    .carousel__dots { display: none; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((carousel) => {
+    const track = carousel.firstElementChild as HTMLElement;
+    const items = Array.from(track.children) as HTMLElement[];
+    const dots = Array.from(carousel.querySelectorAll<HTMLElement>('.carousel__dot'));
+    const offset = (i: number) => items[i].offsetLeft - items[0].offsetLeft;
+
+    let frame = 0;
+    track.addEventListener('scroll', () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const index = Math.round(track.scrollLeft / items[0].offsetWidth);
+        dots.forEach((d, i) => d.toggleAttribute('data-active', i === index));
+      });
+    }, { passive: true });
+
+    dots.forEach((dot, i) => dot.addEventListener('click', () => track.scrollTo({ left: offset(i), behavior: 'smooth' })));
+  });
+</script>

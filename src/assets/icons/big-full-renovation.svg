@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="iconBigFullRenovation">
+<mask id="stroke0_0_296" fill="white">
+<path d="M46.6035 30H47V30.3271L47.208 30.5H47V51H17V30H17.6045L32.1045 18L46.6035 30Z"/>
+</mask>
+<path id="Union" d="M46.6035 30H47V30.3271L47.208 30.5H47V51H17V30H17.6045L32.1045 18L46.6035 30Z" stroke-width="2" stroke="currentColor" mask="url(#stroke0_0_296)"/>
+<mask id="stroke1_0_296" fill="white">
+<path d="M33.3037 14.1836L53.2412 30.6836L50.3721 34.1504L31.8691 18.8369L13.3662 34.1504L10.4971 30.6836L30.4346 14.1836L31.8691 12.9961L33.3037 14.1836Z"/>
+</mask>
+<path id="Union_2" d="M33.3037 14.1836L53.2412 30.6836L50.3721 34.1504L31.8691 18.8369L13.3662 34.1504L10.4971 30.6836L30.4346 14.1836L31.8691 12.9961L33.3037 14.1836Z" stroke-width="2" stroke="currentColor" mask="url(#stroke1_0_296)"/>
+<path id="Ellipse 4" d="M5.43704 24.8825C7.16381 18.4381 11.1745 12.8412 16.7218 9.13458C22.2692 5.42797 28.9748 3.86443 35.5895 4.73527C42.2041 5.6061 48.2766 8.85192 52.6756 13.868C57.0746 18.8841 59.5 25.3283 59.5 32" stroke="currentColor"/>
+<path id="Ellipse 5" d="M58.563 39.1175C56.8362 45.5619 52.8255 51.1588 47.2782 54.8654C41.7308 58.572 35.0252 60.1356 28.4105 59.2647C21.7959 58.3939 15.7234 55.1481 11.3244 50.132C6.92543 45.1159 4.5 38.6717 4.5 32" stroke="currentColor"/>
+<path id="Vector 1" d="M0.5 36L4.5 32L8.5 36" stroke="currentColor"/>
+<path id="Vector 2" d="M55.5 28L59.5 32L63.5 28" stroke="currentColor"/>
+<rect id="Rectangle 38" x="22.5" y="32.5" width="7" height="15" stroke="currentColor"/>
+<rect id="Rectangle 39" x="34.5" y="32.5" width="7" height="7" stroke="currentColor"/>
+</g>
+</svg>

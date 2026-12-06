@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+  index: number;
+  active?: boolean;
+  hidden?: boolean;
+  project: { type: string; timeline: string; title: string; scope: string; before: ImageMetadata; after: ImageMetadata };
+  labels: { before: string; after: string };
+}
+const { index, active, hidden, project, labels } = Astro.props;
+---
+
+<!-- Card з UI Kit: hover і активна — рамка бренду -->
+<button class="project" type="button" data-project={index} aria-pressed={active ? 'true' : 'false'} hidden={hidden}>
+  <span class="project__media">
+    {[[project.before, labels.before], [project.after, labels.after]].map(([src, label]) => (
+      <span class="project__photo">
+        <Image src={src as ImageMetadata} alt="" widths={[480, 960]} sizes="(min-width: 1024px) 25vw, 100vw" />
+        <span class="project__label body">{label}</span>
+      </span>
+    ))}
+  </span>
+  <span class="project__text">
+    <span class="project__tags body">
+      <span>{project.type}</span><span class="project__dot"></span><span>{project.timeline}</span>
+    </span>
+    <span class="project__title subtitle">{project.title}</span>
+    <span class="project__desc body">{project.scope}</span>
+  </span>
+</button>
+
+<style>
+  .project {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-20);
+    min-width: 0;
+    padding: var(--space-20);
+    border: 1px solid transparent;
+    background: var(--color-100);
+    text-align: left;
+    transition: border-color var(--duration);
+  }
+  .project[hidden] { display: none; }
+  .project:hover,
+  .project[aria-pressed='true'] { border-color: var(--color-brand); }
+  .project:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+
+  .project__media { display: flex; flex-direction: column; }
+
+  .project__photo {
+    position: relative;
+    display: block;
+    aspect-ratio: var(--media-ratio);
+    overflow: hidden;
+  }
+  .project__photo img { width: 100%; height: 100%; object-fit: cover; }
+
+  .project__label {
+    position: absolute;
+    inset: auto 0 0;
+    padding: var(--space-10);
+    color: var(--color-100);
+    background: linear-gradient(to bottom, transparent, var(--overlay-popup));
+  }
+
+  .project__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+  }
+
+  .project__tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-10);
+  }
+
+  .project__dot {
+    width: var(--dot-size);
+    height: var(--dot-size);
+    background: var(--color-brand);
+  }
+
+  .project__title { max-width: var(--text-max-width); }
+
+  .project__desc {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    color: var(--color-400);
+  }
+</style>

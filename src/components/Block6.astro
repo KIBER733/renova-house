@@ -1,0 +1,119 @@
+---
+import { Image } from 'astro:assets';
+import Accordion from './ui/Accordion.astro';
+import Button from './ui/Button.astro';
+import faq from '../data/faq';
+const { help } = faq;
+---
+
+<section class="faq container" id="faq">
+  <div class="faq__headline">
+    <h2 class="faq__title h1">
+      {faq.title.map((part) => <span class:list={[{ 'faq__accent': 'accent' in part }]}>{part.text} </span>)}
+    </h2>
+
+    <div class="faq__aside">
+      <div class="faq__help">
+        <Image class="faq__avatar" data-reveal src={help.image.src} alt={help.image.alt} widths={[180, 360]} sizes="180px" />
+        <div class="faq__help-body">
+          <p class="faq__help-text body">{help.text}</p>
+          <Button data-reveal data-open-form={help.button.formTopic}>{help.button.label}</Button>
+        </div>
+      </div>
+
+      <p class="faq__text subtitle">{faq.text}</p>
+    </div>
+  </div>
+
+  <!-- 2 колонки, нумерація по колонках: 01–05 зліва, 06–10 справа -->
+  <div class="faq__list" data-reveal-group style={`--rows: ${Math.ceil(faq.items.length / 2)}`}>
+    {faq.items.map((item, i) => (
+      <Accordion id={`faq-${i + 1}`} number={String(i + 1).padStart(2, '0')} question={item.q} answer={item.a} open={i === 0} />
+    ))}
+  </div>
+</section>
+
+<style>
+  .faq {
+    display: flex;
+    flex-direction: column;
+    gap: var(--headline-gap);
+    padding-block: var(--section-padding);
+    background: var(--color-200);
+  }
+
+  .faq__headline {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-40);
+  }
+
+  .faq__title {
+    max-width: var(--faq-title-width);
+    text-transform: uppercase;
+  }
+  .faq__accent { color: var(--color-brand); }
+
+  .faq__help {
+    display: flex;
+    gap: var(--space-20);
+  }
+
+  .faq__avatar {
+    flex-shrink: 0;
+    width: var(--avatar-size);
+    height: var(--avatar-size);
+    object-fit: cover;
+  }
+
+  /* Ширина колонки = ширина кнопки, текст переноситься під неї */
+  .faq__help-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-20);
+    width: min-content;
+  }
+
+  .faq__aside {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-40);
+  }
+
+  .faq__text { color: var(--color-400); }
+
+  .faq__list {
+    display: grid;
+    align-items: start;
+    gap: var(--space-20);
+  }
+
+  @media (min-width: 1024px) {
+    /* Ті самі колонки, що й у списку: блок з інженером — над 06–10 */
+    .faq__headline {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--container-padding); /* 60px, як поля по краях */
+      align-items: start;
+    }
+
+    .faq__aside {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .faq__text {
+      flex-shrink: 0;
+      width: var(--headline-text-width);
+    }
+
+    .faq__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(var(--rows), auto);
+      grid-auto-flow: column;
+      column-gap: var(--container-padding); /* 60px, як поля по краях */
+    }
+  }
+</style>

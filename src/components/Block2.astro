@@ -1,0 +1,83 @@
+---
+import { Image } from 'astro:assets';
+import Figure from './ui/Figure.astro';
+import xp from '../data/xp';
+---
+
+<section class="xp container" id="xp">
+  <div class="xp__headline">
+    <h2 class="xp__title h1">
+      {xp.title.map((part) => <span class:list={["xp__line", { "xp__accent": "accent" in part }]}>{part.text}</span>)}
+    </h2>
+    <p class="xp__text subtitle">{xp.text}</p>
+  </div>
+
+  <div class="xp__grid" data-reveal-group>
+    {xp.cells.map((cell) => (
+      <div class="xp__cell">
+        {cell.type === 'figure' && <Figure value={cell.value} label={cell.label} />}
+        {cell.type === 'image' && (
+          <Image class="xp__image" src={cell.src} alt={cell.alt} widths={[480, 960]} sizes="(min-width: 1024px) 25vw, 50vw" />
+        )}
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .xp {
+    display: flex;
+    flex-direction: column;
+    gap: var(--headline-gap);
+    padding-block: var(--section-padding);
+    background: var(--color-200);
+  }
+
+  .xp__headline {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-20);
+  }
+
+  .xp__title { text-transform: uppercase; }
+  .xp__line { display: block; }
+  .xp__accent { color: var(--color-brand); }
+
+  .xp__text { color: var(--color-400); }
+
+  /* Лінії 1px: верх і ліво — у сітки, право і низ — у кожної клітинки */
+  .xp__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-top: 1px solid var(--color-300);
+    border-left: 1px solid var(--color-300);
+  }
+
+  .xp__cell {
+    aspect-ratio: 1;
+    border-right: 1px solid var(--color-300);
+    border-bottom: 1px solid var(--color-300);
+  }
+
+  .xp__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (min-width: 1024px) {
+    .xp__headline {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-40);
+    }
+
+    .xp__text {
+      flex-shrink: 0;
+      width: var(--headline-text-width);
+    }
+
+    .xp__grid { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>

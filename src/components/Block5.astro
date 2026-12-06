@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets';
+import ReasonCard from './ui/ReasonCard.astro';
+import Button from './ui/Button.astro';
+import Carousel from './ui/Carousel.astro';
+import trust from '../data/trust';
+const { cta } = trust;
+---
+
+<section class="trust container" id="trust">
+  <h2 class="trust__title h1">
+    {trust.title.map((part) => <span class:list={[{ 'trust__accent': 'accent' in part }]}>{part.text} </span>)}
+  </h2>
+
+  <Carousel count={trust.reasons.length + 1} tone="light">
+  <div class="trust__grid" data-reveal-group>
+    {trust.reasons.map((reason, i) => (
+      <div class="trust__cell">
+        <ReasonCard number={String(i + 1).padStart(2, '0')} {...reason} />
+      </div>
+    ))}
+
+    <div class="trust__cell trust__cta">
+      <Image class="trust__cta-bg" src={cta.image.src} alt={cta.image.alt} widths={[480, 960]} sizes="(min-width: 1024px) 25vw, 100vw" />
+      <h3 class="trust__cta-title h2">{cta.title}</h3>
+      <Button variant="reverse" data-open-form={cta.button.formTopic}>{cta.button.label}</Button>
+    </div>
+  </div>
+  </Carousel>
+</section>
+
+<style>
+  .trust {
+    display: flex;
+    flex-direction: column;
+    gap: var(--headline-gap);
+    padding-block: var(--section-padding);
+    background: var(--color-100);
+  }
+
+  .trust__title { text-transform: uppercase; }
+  .trust__accent { display: block; color: var(--color-brand); } /* «trust us» — завжди другим рядком */
+
+  /* Mobile — карусель (ui/Carousel): у кожної картки повна рамка, сусідні накладаються на 1px */
+  .trust__cell {
+    aspect-ratio: 1;
+    border: 1px solid var(--color-300);
+  }
+  .trust__cell + .trust__cell { margin-left: -1px; }
+
+  /* CTA-картка: фото 30% поверх темного фону */
+  .trust__cta {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-40);
+    padding: var(--space-20);
+    overflow: hidden;
+    background: var(--color-500);
+    color: var(--color-100);
+  }
+
+  .trust__cta-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: var(--cta-image-opacity);
+    pointer-events: none;
+  }
+
+  .trust__cta-title {
+    position: relative;
+    max-width: var(--cta-title-width);
+  }
+  .trust__cta > :global(.btn) { position: relative; width: 100%; } /* mobile — на всю ширину */
+
+  @media (min-width: 1024px) {
+    /* Лінії 1px: верх і ліво — у сітки, право і низ — у кожної клітинки */
+    .trust__grid {
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--color-300);
+      border-left: 1px solid var(--color-300);
+    }
+    .trust__cell,
+    .trust__cell + .trust__cell {
+      margin-left: 0;
+      border-top: 0;
+      border-left: 0;
+    }
+    .trust__cta > :global(.btn) { width: auto; }
+  }
+</style>

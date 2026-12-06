@@ -1,0 +1,130 @@
+---
+import { Image } from 'astro:assets';
+import Button from './ui/Button.astro';
+import hero from '../data/hero';
+---
+
+<section class="hero">
+  <Image class="hero__bg" src={hero.image.src} alt={hero.image.alt} widths={[1280, 1920, 2560]} sizes="100vw" loading="eager" fetchpriority="high" />
+
+  <div class="hero__inner container">
+    <h1 class="hero__title h1">
+      {hero.title.map((line) => <span>{line}</span>)}
+    </h1>
+
+    <div class="hero__info">
+      <p class="hero__text subtitle">{hero.text}</p>
+      <ul class="hero__options">
+        {hero.options.map((option) => <li class="hero__option body"><span>{option}</span></li>)}
+      </ul>
+      <div class="hero__buttons">
+        <Button variant="reverse" data-open-form={hero.buttons.primary.formTopic}>{hero.buttons.primary.label}</Button>
+        <Button variant="ghost" href={hero.buttons.ghost.href}>{hero.buttons.ghost.label}</Button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    color: var(--color-100);
+    background: var(--color-500);
+  }
+
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    /* Затемнення 30% + градієнти зверху (навбар) і знизу (заголовок, кнопки) */
+    background: var(--hero-gradient), var(--overlay);
+  }
+
+  .hero__inner {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: var(--headline-gap);
+    padding-bottom: var(--container-padding);
+  }
+
+  .hero__title { text-transform: uppercase; }
+  .hero__title span { display: block; }
+
+  .hero__info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-20);
+  }
+
+  /* Mobile: пункти по два в рядок */
+  .hero__options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-10) var(--space-20);
+  }
+
+  .hero__option {
+    flex: 0 0 calc((100% - var(--space-20)) / 2);
+    display: flex;
+    gap: var(--space-10);
+  }
+
+  /* Квадратний буліт по центру першого рядка */
+  .hero__option::before {
+    content: '';
+    flex-shrink: 0;
+    width: var(--space-10);
+    height: var(--space-10);
+    margin-top: calc((1em * var(--body-lh) - var(--space-10)) / 2);
+    background: var(--color-brand);
+  }
+
+  /* Mobile: кнопки одна під одною на всю ширину */
+  .hero__buttons {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+  }
+
+  @media (min-width: 1024px) {
+    .hero__inner {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-40); /* менше 40px — рядок заголовка переноситься */
+    }
+
+    .hero__title { min-width: 0; }
+
+    .hero__info {
+      flex-shrink: 0;
+      gap: var(--space-40);
+      width: var(--aside-width);
+    }
+
+    .hero__text { text-align: justify; }
+
+    .hero__options { flex-wrap: nowrap; }
+    .hero__option { flex: 1 1 0; }
+
+    .hero__buttons {
+      flex-direction: row;
+      gap: var(--space-20);
+    }
+    .hero__buttons > :global(*) { flex: 1 1 0; }
+  }
+</style>

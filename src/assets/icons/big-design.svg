@@ -1,0 +1,28 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Assets">
+<g id="iconBigDesign" clip-path="url(#clip0_design)">
+<g id="Group 3">
+<rect id="Rectangle 6" x="15.5" y="2.5" width="14" height="59" stroke="currentColor"/>
+<rect id="Rectangle 7" x="15" y="10" width="8" height="1" fill="currentColor"/>
+<rect id="Rectangle 8" x="15" y="19" width="8" height="1" fill="currentColor"/>
+<rect id="Rectangle 9" x="15" y="27" width="8" height="1" fill="currentColor"/>
+<rect id="Rectangle 10" x="15" y="36" width="8" height="1" fill="currentColor"/>
+<rect id="Rectangle 11" x="15" y="44" width="8" height="1" fill="currentColor"/>
+<rect id="Rectangle 12" x="15" y="53" width="8" height="1" fill="currentColor"/>
+</g>
+<mask id="stroke0_design" fill="white">
+<path d="M34 48V7C34 4.23858 36.2386 2 39 2H45C47.7614 2 50 4.23858 50 7V48L42.8828 61.3457C42.5063 62.0516 41.4937 62.0516 41.1172 61.3457L34 48Z"/>
+</mask>
+<path id="Union" d="M34 48V7C34 4.23858 36.2386 2 39 2H45C47.7614 2 50 4.23858 50 7V48L42.8828 61.3457C42.5063 62.0516 41.4937 62.0516 41.1172 61.3457L34 48Z" stroke-width="2" stroke="currentColor" mask="url(#stroke0_design)"/>
+<rect id="Rectangle 13" x="35" y="47" width="15" height="1" fill="currentColor"/>
+<rect id="Rectangle 15" x="35" y="8.5" width="15" height="1" fill="currentColor"/>
+<rect id="Rectangle 14" x="42" y="9" width="1" height="39" fill="currentColor"/>
+<path id="Ellipse 3" d="M39.75 56.6029C40.4341 56.2079 41.2101 56 42 56C42.7899 56 43.5659 56.2079 44.25 56.6029" stroke="currentColor"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_design">
+<rect width="64" height="64" fill="white"/>
+</clipPath>
+</defs>
+</svg>

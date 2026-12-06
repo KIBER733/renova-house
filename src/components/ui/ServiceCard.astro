@@ -1,0 +1,54 @@
+---
+import Tag from './Tag.astro';
+
+interface Props {
+  icon: ImageMetadata;
+  title: string;
+  text: string;
+  tag: string;
+}
+const { icon, title, text, tag } = Astro.props;
+const Icon = icon as any; // SVG-імпорт як компонент — вставляється inline
+---
+
+<!-- Service з UI Kit (рамку дає сітка) -->
+<article class="service">
+  <div class="service__top">
+    <Icon class="service__icon" aria-hidden="true" />
+    <h3 class="service__title h2">{title}</h3>
+  </div>
+  <div class="service__bottom">
+    <p class="service__text body">{text}</p>
+    <Tag>{tag}</Tag>
+  </div>
+</article>
+
+<style>
+  .service {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-40);
+    height: 100%;
+    padding: var(--space-20);
+    background: var(--color-500);
+    color: var(--color-100);
+  }
+
+  .service__top,
+  .service__bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-20);
+  }
+
+  .service__icon {
+    width: var(--icon-big-size);
+    height: var(--icon-big-size);
+    color: var(--color-brand);
+  }
+
+  .service__title { max-width: var(--card-title-width); }
+  .service__text { max-width: var(--card-text-width); }
+</style>

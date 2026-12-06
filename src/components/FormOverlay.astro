@@ -1,0 +1,88 @@
+---
+import LeadForm from './ui/LeadForm.astro';
+import form from '../data/form';
+---
+
+<dialog class="overlay" id="form-overlay" aria-labelledby="form-overlay-title">
+  <div class="overlay__panel">
+    <button class="overlay__close" type="button" aria-label={form.closeLabel} data-close-form>
+      <span></span><span></span>
+    </button>
+    <LeadForm titleId="form-overlay-title" />
+  </div>
+</dialog>
+
+<style>
+  /* Поп-ап по центру екрана */
+  .overlay {
+    width: min(100% - var(--container-padding) * 2, var(--panel-width));
+    max-width: none;
+    max-height: calc(100dvh - var(--container-padding) * 2);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: var(--color-100);
+    color: var(--color-500);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .overlay::backdrop { background: var(--overlay-popup); }
+  :global(html:has(.overlay[open])) { overflow: hidden; }
+
+  /* Лише прозорість — без зсувів */
+  .overlay[open],
+  .overlay[open]::backdrop { animation: fade-in var(--duration) ease-out; }
+  @keyframes fade-in { from { opacity: 0; } }
+
+  .overlay__panel {
+    position: relative;
+    padding: var(--headline-gap) var(--container-padding);
+  }
+
+  /* IconButton + iconClose */
+  .overlay__close {
+    position: absolute;
+    top: var(--space-20);
+    right: var(--space-20);
+    width: var(--icon-button-size);
+    height: var(--icon-button-size);
+    border: 1px solid var(--color-500);
+    transition: background-color var(--duration);
+  }
+  .overlay__close span {
+    position: absolute;
+    top: 50%;
+    left: calc(50% - var(--space-10));
+    width: var(--space-20);
+    height: 1px;
+    background: var(--color-500);
+    transform: rotate(45deg);
+    transition: background-color var(--duration);
+  }
+  .overlay__close span:last-child { transform: rotate(-45deg); }
+  .overlay__close:hover { background: var(--color-500); }
+  .overlay__close:hover span { background: var(--color-100); }
+</style>
+
+<script>
+  const dialog = document.getElementById('form-overlay') as HTMLDialogElement;
+  const lead = dialog.querySelector<HTMLElement>('[data-lead-form]')!;
+
+  document.querySelectorAll<HTMLElement>('[data-open-form]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      lead.dispatchEvent(new CustomEvent('lead:reset', { detail: btn.dataset.openForm }));
+      dialog.showModal();
+    }),
+  );
+
+  dialog.querySelector('[data-close-form]')!.addEventListener('click', () => dialog.close());
+
+  // Клік по затемненню (поза поп-апом) закриває форму
+  dialog.addEventListener('click', (e) => {
+    if (e.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+    if (!inside) dialog.close();
+  });
+</script>

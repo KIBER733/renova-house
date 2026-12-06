@@ -1,0 +1,247 @@
+---
+import Button from './Button.astro';
+import form from '../../data/form';
+
+interface Props {
+  /** id заголовка — для aria-labelledby поп-апу */
+  titleId?: string;
+}
+const { titleId } = Astro.props;
+---
+
+<!-- Форма заявки: поп-ап і блок CTA. Кнопка активна, коли заповнено всі поля й обрано спосіб зв'язку -->
+<div class="lead-wrap" data-lead-form>
+  <form class="lead" novalidate>
+    <h2 class="h2" id={titleId}>{form.title}</h2>
+    <div class="lead__content">
+      <div class="lead__inputs">
+        <input class="lead__field" name="name" type="text" autocomplete="name" required placeholder={form.fields.name.placeholder} aria-label={form.fields.name.placeholder} />
+        <input class="lead__field" name="phone" type="tel" autocomplete="tel" required placeholder={form.fields.phone.placeholder} aria-label={form.fields.phone.placeholder} />
+        <div class="lead__select">
+          <select class="lead__field" name="topic" required aria-label={form.topic.placeholder}>
+            <option value="" disabled selected>{form.topic.placeholder}</option>
+            {form.topic.options.map((o) => <option value={o.value}>{o.label}</option>)}
+          </select>
+          <img src={form.topic.icon.src} width={form.topic.icon.width} height={form.topic.icon.height} alt="" />
+        </div>
+      </div>
+
+      <fieldset class="lead__contacts">
+        <legend class="lead__legend body">{form.contactLabel}</legend>
+        <div class="lead__radios">
+          {form.contacts.map((c) => {
+            const Icon = c.icon as any;
+            return (
+              <label class="lead__radio">
+                <input type="radio" name="contact" value={c.value} required />
+                <Icon class="lead__icon" aria-hidden="true" />
+                <span>{c.label}</span>
+              </label>
+            );
+          })}
+        </div>
+      </fieldset>
+
+      <Button type="submit" class="lead__submit" disabled>{form.submit}</Button>
+      <p class="lead__privacy caption">
+        {form.privacy.text} <a class="link" href={form.privacy.href}>{form.privacy.link}</a>
+      </p>
+    </div>
+  </form>
+
+  <div class="lead lead--success" hidden>
+    <h2 class="h2">{form.success.title}</h2>
+    <div class="lead__content">
+      <div class="lead__badge">
+        <img src={form.success.icon.src} width={form.success.icon.width} height={form.success.icon.height} alt="" />
+      </div>
+      <p class="body">{form.success.text}</p>
+      <Button class="lead__submit" data-lead-ok>{form.success.button}</Button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .lead-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    color: var(--color-500);
+  }
+
+  .lead {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-40);
+    width: 100%;
+    max-width: var(--form-width);
+    text-align: center;
+  }
+  .lead[hidden] { display: none; }
+
+  .lead__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-20);
+  }
+
+  .lead__inputs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+    width: 100%;
+  }
+
+  /* Input з UI Kit */
+  .lead__field {
+    width: 100%;
+    height: var(--button-height);
+    padding-inline: var(--space-20);
+    border: 1px solid var(--color-300);
+    border-radius: 0;
+    background: var(--color-100);
+    font-size: var(--body-size);
+    line-height: var(--body-lh);
+    color: var(--color-500);
+    caret-color: var(--color-brand);
+    outline: none;
+    appearance: none;
+    transition: border-color var(--duration);
+  }
+  .lead__field::placeholder { color: var(--color-400); }
+  .lead__field:hover,
+  .lead__field:focus { border-color: var(--color-500); }
+  input.lead__field:not(:placeholder-shown):not(:focus):valid,
+  select.lead__field:valid { border-color: var(--color-brand); }
+  /* Input/Error: невірне ім'я чи телефон */
+  input.lead__field:not(:placeholder-shown):not(:focus):invalid { border-color: var(--color-error); color: var(--color-error); }
+
+  .lead__select { position: relative; width: 100%; }
+  .lead__select select { padding-right: calc(var(--space-20) * 2 + var(--icon-size)); cursor: pointer; }
+  .lead__select img {
+    position: absolute;
+    top: calc(50% - var(--icon-size) / 2);
+    right: var(--space-20);
+    transform: rotate(180deg);
+    pointer-events: none;
+  }
+
+  .lead__contacts {
+    width: 100%;
+    padding: 0;
+    border: 0;
+  }
+  .lead__legend { padding: 0; margin-bottom: var(--space-20); }
+
+  .lead__radios {
+    display: flex;
+    gap: var(--space-10);
+  }
+
+  /* RadioButton з UI Kit: іконка 300 → бренд при наведенні й виборі */
+  .lead__radio {
+    flex: 1 1 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px var(--space-10);
+    height: var(--button-height);
+    padding-inline: var(--space-20);
+    border: 1px solid var(--color-300);
+    cursor: pointer;
+    transition: border-color var(--duration);
+  }
+  .lead__radio input { position: absolute; opacity: 0; pointer-events: none; }
+  .lead__radio:hover,
+  .lead__radio:has(input:checked) { border-color: var(--color-brand); }
+  .lead__radio:has(input:focus-visible) { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+
+  .lead__icon {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    color: var(--color-300);
+    transition: color var(--duration);
+  }
+  .lead__radio:hover .lead__icon,
+  .lead__radio:has(input:checked) .lead__icon { color: var(--color-brand); }
+
+  .lead__content > :global(.lead__submit) { width: 100%; }
+
+  .lead__privacy a { color: var(--color-brand); }
+
+  .lead__badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--success-size);
+    height: var(--success-size);
+    border: 1px solid var(--color-brand);
+    border-radius: var(--radius-full);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-lead-form]').forEach((wrap) => {
+    const form = wrap.querySelector('form')!;
+    const success = wrap.querySelector<HTMLElement>('.lead--success')!;
+    const submit = form.querySelector<HTMLButtonElement>('[type="submit"]')!;
+    const topic = form.elements.namedItem('topic') as HTMLSelectElement;
+
+    const name = form.elements.namedItem('name') as HTMLInputElement;
+    const phone = form.elements.namedItem('phone') as HTMLInputElement;
+
+    // Ім'я та прізвище: щонайменше 2 слова з літер (дозволено ' і -)
+    const NAME = /^\p{L}+(?:['’-]\p{L}+)*(?:\s+\p{L}+(?:['’-]\p{L}+)*)+$/u;
+    // Телефон: лише цифри, +, пробіли, дужки, дефіси; 10–15 цифр
+    const PHONE = /^\+?[\d\s()-]+$/;
+    const isName = (v: string) =>
+      NAME.test(v.trim()) && v.trim().split(/\s+/).every((w) => w.replace(/['’-]/g, '').length >= 2);
+    const isPhone = (v: string) => {
+      const digits = v.replace(/\D/g, '').length;
+      return PHONE.test(v.trim()) && digits >= 10 && digits <= 15;
+    };
+
+    // Кнопка активна лише коли: коректні ім'я й телефон, тема і спосіб зв'язку
+    const update = () => {
+      name.setCustomValidity(isName(name.value) ? '' : 'invalid');
+      phone.setCustomValidity(isPhone(phone.value) ? '' : 'invalid');
+      const data = new FormData(form);
+      const filled = ['topic', 'contact'].every((k) => String(data.get(k) ?? '').trim());
+      submit.disabled = !(filled && name.validity.valid && phone.validity.valid);
+    };
+
+    const reset = (value?: string) => {
+      form.reset();
+      if (value) topic.value = value;
+      form.hidden = false;
+      success.hidden = true;
+      wrap.style.minHeight = '';
+      update();
+    };
+
+    form.addEventListener('input', update);
+    form.addEventListener('change', update);
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (submit.disabled) return;
+      // TODO: відправка заявки на сервер
+      wrap.style.minHeight = wrap.offsetHeight + 'px'; // без стрибка висоти
+      form.hidden = true;
+      success.hidden = false;
+    });
+
+    // OK: у поп-апі закриває його, у блоці — повертає форму
+    wrap.querySelector('[data-lead-ok]')!.addEventListener('click', () => {
+      const dialog = wrap.closest('dialog');
+      if (dialog) dialog.close();
+      reset();
+    });
+
+    // Поп-ап скидає форму при відкритті й підставляє тему
+    wrap.addEventListener('lead:reset', (e) => reset((e as CustomEvent<string | undefined>).detail));
+  });
+</script>

@@ -1,0 +1,136 @@
+---
+import { Image } from 'astro:assets';
+import ServiceCard from './ui/ServiceCard.astro';
+import Button from './ui/Button.astro';
+import Carousel from './ui/Carousel.astro';
+import services from '../data/services';
+const { cta } = services;
+const CtaIcon = cta.icon as any;
+---
+
+<section class="services container" id="services">
+  <div class="services__headline">
+    <h2 class="services__title h1">
+      {services.title.map((part) => <span class:list={[{ 'services__accent': 'accent' in part }]}>{part.text} </span>)}
+    </h2>
+    <p class="services__text subtitle">{services.text}</p>
+  </div>
+
+  <Carousel count={services.items.length + 1} tone="dark">
+  <div class="services__grid" data-reveal-group>
+    {services.items.map((item) => (
+      <div class="services__cell">
+        <ServiceCard {...item} />
+      </div>
+    ))}
+
+    <div class="services__cell services__cta">
+      <Image class="services__cta-bg" src={cta.image.src} alt={cta.image.alt} widths={[960, 1280]} sizes="(min-width: 1024px) 50vw, 100vw" />
+      <div class="services__cta-top">
+        <CtaIcon class="services__cta-icon" aria-hidden="true" />
+        <h3 class="services__cta-title h2">{cta.title}</h3>
+      </div>
+      <Button variant="reverse" data-open-form={cta.button.formTopic}>{cta.button.label}</Button>
+    </div>
+  </div>
+  </Carousel>
+</section>
+
+<style>
+  .services {
+    display: flex;
+    flex-direction: column;
+    gap: var(--headline-gap);
+    padding-block: var(--section-padding);
+    background: var(--color-500);
+    color: var(--color-100);
+  }
+
+  .services__headline {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-20);
+  }
+
+  .services__title { text-transform: uppercase; }
+  .services__accent { color: var(--color-brand); }
+
+  /* Mobile — карусель (ui/Carousel): у кожної картки повна рамка, сусідні накладаються на 1px */
+  .services__cell {
+    aspect-ratio: 1;
+    border: 1px solid var(--color-400);
+  }
+  .services__cell + .services__cell { margin-left: -1px; }
+
+  /* CTA-картка: фото 30% поверх темного фону */
+  .services__cta {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-40);
+    padding: var(--space-20);
+    overflow: hidden;
+    background: var(--color-500);
+  }
+
+  .services__cta-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: var(--cta-image-opacity);
+    pointer-events: none;
+  }
+
+  .services__cta-top {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-20);
+  }
+
+  .services__cta-icon {
+    width: var(--icon-big-size);
+    height: var(--icon-big-size);
+    color: var(--color-brand);
+  }
+
+  .services__cta-title { max-width: var(--cta-title-width); }
+  .services__cta > :global(.btn) { position: relative; width: 100%; } /* mobile — на всю ширину */
+
+  @media (min-width: 1024px) {
+    .services__headline {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-40);
+    }
+
+    .services__text {
+      flex-shrink: 0;
+      width: var(--headline-text-width);
+    }
+
+    /* Лінії 1px: верх і ліво — у сітки, право і низ — у кожної клітинки */
+    .services__grid {
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--color-400);
+      border-left: 1px solid var(--color-400);
+    }
+    .services__cell,
+    .services__cell + .services__cell {
+      margin-left: 0;
+      border-top: 0;
+      border-left: 0;
+    }
+
+    .services__cta {
+      grid-column: span 2;
+      aspect-ratio: auto;
+    }
+    .services__cta > :global(.btn) { width: auto; }
+  }
+</style>

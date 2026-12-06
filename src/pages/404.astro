@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Button from '../components/ui/Button.astro';
+import page from '../data/notfound';
+---
+
+<BaseLayout title={page.meta.title} description={page.meta.description} noindex>
+  <Navbar theme="light" />
+  <main class="notfound container">
+    <div class="notfound__content">
+      <h1 class="notfound__code">{page.code}</h1>
+      <p class="subtitle">{page.text}</p>
+    </div>
+    <Button variant="reverse" href={page.button.href}>{page.button.label}</Button>
+  </main>
+</BaseLayout>
+
+<style>
+  .notfound {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    min-height: 100svh;
+    padding-bottom: var(--space-40);
+    background: var(--color-100);
+    color: var(--color-500);
+  }
+
+  /* «404» і підпис — по центру екрана */
+  .notfound__content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-20);
+    text-align: center;
+    white-space: nowrap;
+    transform: translate(-50%, -50%);
+  }
+
+  .notfound__code {
+    font-family: var(--font-heading);
+    font-size: var(--display-size);
+    font-weight: 400;
+    line-height: var(--h1-lh);
+    letter-spacing: var(--h1-ls);
+  }
+
+  @media (min-width: 1024px) {
+    .notfound { padding-bottom: var(--container-padding); }
+  }
+</style>

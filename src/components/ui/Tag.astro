@@ -1,0 +1,20 @@
+---
+// tag з UI Kit: dark — на темному фоні (текст 100), light — на світлому (текст 500)
+interface Props {
+  variant?: 'dark' | 'light';
+}
+const { variant = 'dark' } = Astro.props;
+---
+
+<span class:list={['tag', 'body', `tag--${variant}`]}><slot /></span>
+
+<style>
+  .tag {
+    display: inline-flex;
+    padding: var(--space-10);
+    border: 1px solid var(--color-brand);
+    white-space: nowrap;
+  }
+  .tag--dark { color: var(--color-100); }
+  .tag--light { color: var(--color-500); }
+</style>

@@ -1,0 +1,30 @@
+{
+  "lang": "en",
+  "locale": "en_US",
+  "name": "Renova House",
+  "titleTemplate": "%s | Renova House",
+  "themeColor": "#111111",
+  "favicon": "/favicon.png",
+  "ogImage": {
+    "src": "/og-image.png",
+    "width": 1200,
+    "height": 630,
+    "alt": "Renova House — turnkey apartment renovation in Kyiv"
+  },
+  "home": {
+    "title": "Turnkey Apartment Renovation in Kyiv | Renova House",
+    "description": "Turnkey apartment renovation in Kyiv with a fixed price and deadline in the contract. Free measurements, estimate in 1–2 days, up to 5 years warranty."
+  },
+  "business": {
+    "type": "HomeAndConstructionBusiness",
+    "description": "Turnkey apartment renovation under contract, with stage-by-stage payments and an acceptance act for every stage.",
+    "address": {
+      "streetAddress": "Oksamytova st. 10",
+      "addressLocality": "Kyiv",
+      "addressCountry": "UA"
+    },
+    "openingHours": "Mo-Sa 09:00-19:00",
+    "areaServed": "Kyiv"
+  },
+  "sitemap": ["/", "/privacy"]
+}

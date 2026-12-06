@@ -1,0 +1,212 @@
+---
+import { getImage } from 'astro:assets';
+import BeforeAfter from './ui/BeforeAfter.astro';
+import Specs from './ui/Specs.astro';
+import ProjectCard from './ui/ProjectCard.astro';
+import Testimonial from './ui/Testimonial.astro';
+import Button from './ui/Button.astro';
+import results from '../data/results';
+
+const { labels, projects, testimonials } = results;
+const VISIBLE = 4;
+
+// Великі фото для слайдера (оптимізовані на збірці), передаються в скрипт
+const slides = await Promise.all(
+  projects.map(async (p) => ({
+    before: (await getImage({ src: p.before, width: 1920, format: 'webp' })).src,
+    after: (await getImage({ src: p.after, width: 1920, format: 'webp' })).src,
+    type: p.type,
+    typeLower: p.type.toLowerCase(),
+    timeline: p.timeline,
+    budget: p.budget,
+    title: p.title,
+    scope: p.scope,
+  })),
+);
+const SmileIcon = testimonials.more.icon as any;
+---
+
+<section class="results container" id="results">
+  <div class="results__headline">
+    <h2 class="results__title h1">
+      {results.title.map((part) => <span class:list={['results__line', { 'results__accent': 'accent' in part }]}>{part.text}</span>)}
+    </h2>
+    <p class="results__text subtitle">{results.text}</p>
+  </div>
+
+  <div class="results__projects" data-results>
+    <div class="results__showcase" data-reveal>
+      <BeforeAfter before={slides[0].before} after={slides[0].after} labels={labels} dragIcon={results.dragIcon} />
+      <Specs project={projects[0]} labels={labels} />
+    </div>
+
+    <div class="results__cards" data-reveal-group>
+      {projects.map((project, i) => (
+        <ProjectCard index={i} project={project} labels={labels} active={i === 0} hidden={i >= VISIBLE} />
+      ))}
+    </div>
+
+    {projects.length > VISIBLE && (
+      <Button variant="secondary" class="results__toggle" data-toggle data-more={labels.showMore} data-less={labels.showLess} aria-expanded="false">
+        {labels.showMore}
+      </Button>
+    )}
+
+    <script is:inline type="application/json" data-slides set:html={JSON.stringify(slides)} />
+  </div>
+
+  <div class="results__reviews" data-reviews>
+    <h3 class="h2">{testimonials.title}</h3>
+    <div class="results__reviews-grid" data-reveal-group>
+      {testimonials.items.map((item) => (
+        <Testimonial item={item} playIcon={testimonials.playIcon} playLabel={testimonials.playLabel} />
+      ))}
+      <div class="results__more">
+        <div class="results__more-content">
+          <SmileIcon class="results__more-icon" aria-hidden="true" />
+          <p class="subtitle">{testimonials.more.text}</p>
+        </div>
+        <Button variant="secondary" data-toggle data-more={labels.showMore} data-less={labels.showLess} aria-expanded="false">
+          {labels.showMore}
+        </Button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .results {
+    display: flex;
+    flex-direction: column;
+    gap: var(--headline-gap);
+    padding-block: var(--section-padding);
+    background: var(--color-200);
+  }
+
+  .results__headline {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-20);
+  }
+
+  .results__title { text-transform: uppercase; }
+  .results__line { display: block; }
+  .results__accent { color: var(--color-brand); }
+  .results__text { color: var(--color-400); }
+
+  .results__projects {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--grid-gap);
+  }
+
+  .results__showcase,
+  .results__cards { align-self: stretch; }
+
+  .results__showcase {
+    display: grid;
+    gap: var(--grid-gap);
+  }
+
+  .results__cards,
+  .results__reviews-grid {
+    display: grid;
+    gap: var(--grid-gap);
+  }
+
+  .results__reviews {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-40);
+  }
+
+  .results__more {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-40);
+    padding: var(--space-20);
+    background: var(--color-100);
+  }
+
+  .results__more-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-20);
+  }
+
+  .results__more-icon {
+    width: var(--icon-big-size);
+    height: var(--icon-big-size);
+    color: var(--color-brand);
+  }
+
+  @media (min-width: 1024px) {
+    .results__headline {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-40);
+    }
+
+    .results__text {
+      flex-shrink: 0;
+      width: var(--headline-text-width);
+    }
+
+    .results__showcase { grid-template-columns: 1fr var(--aside-width); }
+
+    .results__cards,
+    .results__reviews-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+</style>
+
+<script>
+  type Slide = { before: string; after: string; type: string; typeLower: string; timeline: string; budget: string; title: string; scope: string };
+
+  // Проєкти: клік по картці → фото до/після і характеристики зверху
+  const root = document.querySelector<HTMLElement>('[data-results]')!;
+  const slides: Slide[] = JSON.parse(root.querySelector('[data-slides]')!.textContent!);
+  const cards = [...root.querySelectorAll<HTMLButtonElement>('[data-project]')];
+  const compare = root.querySelector<HTMLElement>('.compare')!;
+  const field = (name: string) => root.querySelector<HTMLElement>(`[data-field="${name}"]`)!;
+
+  cards.forEach((card) =>
+    card.addEventListener('click', () => {
+      const s = slides[Number(card.dataset.project)];
+      cards.forEach((c) => c.setAttribute('aria-pressed', String(c === card)));
+
+      compare.querySelector<HTMLImageElement>('[data-before]')!.src = s.before;
+      compare.querySelector<HTMLImageElement>('[data-after]')!.src = s.after;
+      compare.querySelector<HTMLInputElement>('.compare__range')!.value = '50';
+      compare.style.setProperty('--pos', '50%');
+
+      field('type-tag').textContent = s.type;
+      field('title').textContent = s.title;
+      field('scope').textContent = s.scope;
+      ([['type', s.typeLower], ['timeline', s.timeline], ['budget', s.budget]] as const).forEach(([key, value]) => {
+        field(key).textContent = value;
+        root.querySelector<HTMLElement>(`[data-row="${key}"]`)!.hidden = !value;
+      });
+
+      compare.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }),
+  );
+
+  // Show more / Show less: картки проєктів (+1 ряд) і відгуки
+  const setupToggle = (btn: HTMLButtonElement, items: HTMLElement[]) => {
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      items.forEach((el) => (el.hidden = !open));
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = (open ? btn.dataset.less : btn.dataset.more) ?? '';
+    });
+  };
+
+  const projectsToggle = root.querySelector<HTMLButtonElement>('[data-toggle]');
+  if (projectsToggle) setupToggle(projectsToggle, cards.slice(4));
+
+  const reviews = document.querySelector<HTMLElement>('[data-reviews]')!;
+  setupToggle(reviews.querySelector<HTMLButtonElement>('[data-toggle]')!, [...reviews.querySelectorAll<HTMLElement>('[data-extra]')]);
+</script>

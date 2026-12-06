@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+  number: string;
+  title: string;
+  text: string;
+  image?: ImageMetadata;
+}
+const { number, title, text, image } = Astro.props;
+---
+
+<!-- Reason з UI Kit (рамку дає сітка). З image — темний варіант з фото 30% -->
+<article class:list={['reason', { 'reason--dark': image }]}>
+  {image && <Image class="reason__bg" src={image} alt="" widths={[480, 960]} sizes="(min-width: 1024px) 25vw, 100vw" />}
+  <div class="reason__top">
+    <h3 class="reason__title h2">{title}</h3>
+    <span class="reason__number subtitle">{number}</span>
+  </div>
+  <p class="reason__text body">{text}</p>
+</article>
+
+<style>
+  .reason {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-40);
+    height: 100%;
+    padding: var(--space-20);
+    overflow: hidden;
+    background: var(--color-100);
+    color: var(--color-500);
+  }
+
+  .reason--dark {
+    background: var(--color-500);
+    color: var(--color-100);
+  }
+
+  .reason__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: var(--cta-image-opacity);
+    pointer-events: none;
+  }
+
+  .reason__top {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-20);
+  }
+
+  .reason__title { max-width: var(--cta-title-width); }
+  .reason__number { color: var(--color-brand); }
+
+  .reason__text {
+    position: relative;
+    max-width: var(--text-max-width);
+  }
+</style>

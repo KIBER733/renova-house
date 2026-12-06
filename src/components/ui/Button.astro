@@ -1,0 +1,80 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'button'> {
+  variant?: 'primary' | 'reverse' | 'secondary' | 'ghost';
+  href?: string;
+}
+const { variant = 'primary', href, type = 'button', disabled, class: className, ...rest } = Astro.props;
+const cls = ['btn', `btn--${variant}`, className];
+---
+
+{href && !disabled
+  ? <a href={href} class:list={cls} {...rest as HTMLAttributes<'a'>}><slot /></a>
+  : <button type={type} disabled={disabled} class:list={cls} {...rest}><slot /></button>}
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--button-height);
+    padding-inline: var(--button-padding-x);
+    border: 1px solid transparent;
+    font-size: var(--button-size);
+    line-height: var(--button-lh);
+    letter-spacing: var(--button-ls);
+    text-align: center;
+    white-space: nowrap;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    transition: background-color var(--duration), color var(--duration-swipe), border-color var(--duration);
+  }
+
+  /* Hover: заливка зліва направо кольором стану Hover */
+  .btn::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: var(--btn-hover-bg);
+    transition: width var(--duration-swipe);
+  }
+
+  /* Default */
+  .btn--primary { background: var(--color-brand); color: var(--color-100); }
+  .btn--reverse { background: var(--color-brand); color: var(--color-100); } /* на темному фоні */
+  .btn--secondary { border-color: var(--color-brand); color: var(--color-500); }
+  .btn--ghost { border-color: var(--color-100); color: var(--color-100); }
+
+  /* Pressed (:active) — працює й на тачскрінах; Hover — лише там, де є курсор */
+  .btn--primary:active:not(:disabled) { background: var(--color-500); }
+  .btn--reverse:active:not(:disabled) { background: var(--color-100); color: var(--color-500); }
+  .btn--secondary:active:not(:disabled) { background: var(--color-brand); color: var(--color-100); }
+  .btn--ghost:active:not(:disabled) { background: var(--color-100); color: var(--color-500); }
+
+  .btn--primary { --btn-hover-bg: var(--color-500); }
+  .btn--reverse { --btn-hover-bg: var(--color-100); }
+  .btn--secondary { --btn-hover-bg: var(--color-brand); }
+  .btn--ghost { --btn-hover-bg: var(--color-100); }
+
+  @media (hover: hover) {
+    .btn:hover:not(:disabled)::before { width: 100%; }
+    .btn--reverse:hover:not(:disabled),
+    .btn--ghost:hover:not(:disabled) { color: var(--color-500); }
+    .btn--secondary:hover:not(:disabled) { color: var(--color-100); }
+  }
+
+  /* Disabled */
+  .btn--primary:disabled { background: var(--color-200); color: var(--color-300); }
+  .btn--reverse:disabled { background: var(--color-300); color: var(--color-400); }
+  .btn--secondary:disabled { background: none; border-color: var(--color-300); color: var(--color-300); }
+  .btn--ghost:disabled { background: none; border-color: var(--color-300); color: var(--color-400); }
+
+  .btn:disabled { cursor: default; }
+  .btn:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+</style>

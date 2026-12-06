@@ -1,0 +1,78 @@
+---
+import video from '../data/video';
+---
+
+<!-- Поп-ап відео: та сама схема, що й форма. Тригер — data-open-video="<YouTube ID>" -->
+<dialog class="video" id="video-overlay" aria-label={video.title}>
+  <button class="video__close" type="button" aria-label={video.closeLabel} data-close-video>
+    <span></span><span></span>
+  </button>
+  <div class="video__frame"></div>
+</dialog>
+
+<style>
+  .video {
+    width: min(100% - var(--container-padding) * 2, var(--video-width));
+    max-width: none;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+    background: var(--color-500);
+  }
+
+  .video::backdrop { background: var(--overlay-popup); }
+  :global(html:has(.video[open])) { overflow: hidden; }
+
+  .video[open],
+  .video[open]::backdrop { animation: video-in var(--duration) ease-out; }
+  @keyframes video-in { from { opacity: 0; } }
+
+  .video__frame { aspect-ratio: var(--media-ratio); }
+  .video__frame :global(iframe) { display: block; width: 100%; height: 100%; border: 0; }
+
+  /* IconButton + iconClose, над відео */
+  .video__close {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + var(--space-10));
+    width: var(--icon-button-size);
+    height: var(--icon-button-size);
+    border: 1px solid var(--color-100);
+    transition: background-color var(--duration);
+  }
+  .video__close span {
+    position: absolute;
+    top: 50%;
+    left: calc(50% - var(--space-10));
+    width: var(--space-20);
+    height: 1px;
+    background: var(--color-100);
+    transform: rotate(45deg);
+    transition: background-color var(--duration);
+  }
+  .video__close span:last-child { transform: rotate(-45deg); }
+  .video__close:hover { background: var(--color-100); }
+  .video__close:hover span { background: var(--color-500); }
+</style>
+
+<script>
+  const dialog = document.getElementById('video-overlay') as HTMLDialogElement;
+  const frame = dialog.querySelector<HTMLElement>('.video__frame')!;
+
+  document.querySelectorAll<HTMLElement>('[data-open-video]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.openVideo;
+      if (!id) return; // TODO: немає ID відео
+      frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+      dialog.showModal();
+    }),
+  );
+
+  // Закриття зупиняє відео
+  dialog.addEventListener('close', () => (frame.innerHTML = ''));
+  dialog.querySelector('[data-close-video]')!.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+</script>

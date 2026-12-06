@@ -1,0 +1,257 @@
+---
+import SocialButton from './ui/SocialButton.astro';
+import nav from '../data/navbar';
+
+interface Props {
+  /** light — темні логотип і кнопки на білому фоні (сторінка 404) */
+  theme?: 'dark' | 'light';
+}
+const { theme = 'dark' } = Astro.props;
+const Logo = nav.logo.src as any;
+---
+
+<header class:list={['navbar', { 'navbar--light': theme === 'light' }]} data-navbar>
+  <div class="navbar__bar container">
+    <a class="navbar__logo" href={nav.logo.href}>
+      <Logo role="img" aria-label={nav.logo.alt} />
+    </a>
+
+    <div class="navbar__actions">
+      <a class="navbar__phone link" href={nav.phone.href}>{nav.phone.label}</a>
+      <button
+        class="navbar__toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="navbar-menu"
+        aria-label={nav.menuLabel}
+        data-label-open={nav.menuLabel}
+        data-label-close={nav.closeLabel}
+      >
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="menu container" id="navbar-menu" hidden>
+    <nav class="menu__nav">
+      {nav.links.map((l, i) => <a class="menu__link h2" href={l.href} style={`--i: ${i}`}>{l.label}</a>)}
+    </nav>
+
+    <div class="menu__social">
+      <p class="menu__social-title subtitle" style={`--i: ${nav.links.length}`}>{nav.socialTitle}</p>
+      <div class="menu__social-links" style={`--i: ${nav.links.length + 1}`}>
+        {nav.social.map((s) => <SocialButton href={s.href} label={s.label} icon={s.icon} />)}
+      </div>
+    </div>
+
+    <a class="menu__phone link" href={nav.phone.href} style={`--i: ${nav.links.length + 2}`}>{nav.phone.label}</a>
+  </div>
+</header>
+
+<style>
+  /* Завжди зверху; після прокрутки — темний фон, щоб читався на світлих секціях */
+  .navbar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 10;
+    --nav-fg: var(--color-100);
+    --nav-inv: var(--color-500);
+    color: var(--nav-fg);
+    transition: background-color var(--duration), color var(--duration);
+  }
+  .navbar[data-scrolled] { background: var(--color-500); }
+
+  /* Світла тема: поки немає темного фону (прокрутка / відкрите меню) */
+  .navbar--light:not([data-scrolled]):not(:has(.menu:not([hidden]))) {
+    --nav-fg: var(--color-500);
+    --nav-inv: var(--color-100);
+  }
+
+  .navbar__bar {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: var(--container-padding);
+  }
+
+  .navbar__logo :global(svg) {
+    width: auto;
+    height: var(--logo-height);
+  }
+
+  .navbar__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-40);
+  }
+
+  .navbar__phone,
+  .menu__phone {
+    font-size: var(--nav-size);
+    line-height: var(--nav-lh);
+  }
+  .navbar__phone { display: none; }
+
+  /* IconButton з UI Kit: iconMenu ↔ iconClose */
+  .navbar__toggle {
+    position: relative;
+    width: var(--icon-button-size);
+    height: var(--icon-button-size);
+    border: 1px solid var(--nav-fg);
+    transition: background-color var(--duration), border-color var(--duration);
+  }
+
+  .navbar__toggle span {
+    position: absolute;
+    left: calc(50% - var(--space-10));
+    width: var(--space-20);
+    height: 1px;
+    background: var(--nav-fg);
+    transition: transform var(--duration), top var(--duration), background-color var(--duration);
+  }
+  .navbar__toggle span:first-child { top: calc(50% - 3px); }
+  .navbar__toggle span:last-child { top: calc(50% + 2px); }
+
+  .navbar__toggle[aria-expanded='true'] span { top: 50%; }
+  .navbar__toggle[aria-expanded='true'] span:first-child { transform: rotate(45deg); }
+  .navbar__toggle[aria-expanded='true'] span:last-child { transform: rotate(-45deg); }
+
+  .navbar__toggle:hover { background: var(--nav-fg); }
+  .navbar__toggle:hover span { background: var(--nav-inv); }
+  .navbar__toggle:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+
+  /* Випадаюче меню: mobile — на весь екран */
+  .menu {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end; /* Follow us і телефон — унизу */
+    gap: var(--space-40);
+    padding-top: calc(var(--container-padding) * 2 + var(--icon-button-size) + var(--space-40));
+    padding-bottom: var(--space-40);
+    overflow-y: auto;
+    background: var(--color-500);
+    animation: menu-in var(--duration-menu) ease-out;
+  }
+  .menu[hidden] { display: none; }
+  .menu[data-closing] { animation: menu-out var(--duration-menu) ease-in forwards; }
+  /* Тло виїжджає зверху донизу і ховається назад угору */
+  @keyframes menu-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+  /* Текст з'являється по черзі після розгортання тла */
+  @media (prefers-reduced-motion: no-preference) {
+    .menu__link,
+    .menu__social-title,
+    .menu__social-links,
+    .menu__phone {
+      animation: menu-item var(--duration-reveal) ease-out both;
+      animation-delay: calc(var(--duration-menu) + var(--i) * var(--reveal-stagger));
+    }
+  }
+  @keyframes menu-item { from { opacity: 0; transform: translateY(var(--reveal-shift)); } }
+  @keyframes menu-out { from { clip-path: inset(0); } to { clip-path: inset(0 0 100% 0); } }
+
+  /* Mobile: пункти меню — по центру екрана */
+  .menu__nav {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-40);
+    transform: translate(-50%, -50%);
+  }
+
+  /* Mobile: лінія під навбаром, коли меню відкрите */
+  .navbar__bar { border-bottom: 1px solid transparent; }
+  .navbar:has(.menu:not([hidden])) .navbar__bar { border-bottom-color: var(--color-400); }
+
+  .menu__link { transition: color var(--duration); }
+  .menu__link:hover { color: var(--color-brand); }
+
+  .menu__social {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-20);
+    margin-top: auto;
+  }
+
+  .menu__social-title { color: var(--color-300); }
+
+  .menu__social-links {
+    display: flex;
+    gap: var(--space-20);
+  }
+
+  @media (min-width: 1024px) {
+    .navbar__phone { display: block; }
+
+    /* Desktop — панель зверху */
+    .menu {
+      position: absolute;
+      inset: 0 0 auto;
+      gap: var(--headline-gap);
+      padding-top: calc(var(--container-padding) * 2 + var(--icon-button-size) + var(--headline-gap));
+      justify-content: flex-start;
+      padding-bottom: var(--container-padding); /* 60px від іконок до краю */
+      overflow: visible;
+    }
+
+    .navbar:has(.menu:not([hidden])) .navbar__bar { border-bottom-color: transparent; }
+
+    .menu__nav {
+      position: static;
+      transform: none;
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: space-between;
+      align-self: stretch;
+      gap: var(--space-40);
+    }
+
+    .menu__social { margin-top: 0; }
+    .menu__phone { display: none; }
+  }
+</style>
+
+<script>
+  const navbar = document.querySelector<HTMLElement>('[data-navbar]')!;
+  const toggle = navbar.querySelector<HTMLButtonElement>('.navbar__toggle')!;
+  const menu = navbar.querySelector<HTMLElement>('.menu')!;
+
+  const isOpen = () => !menu.hidden && !menu.hasAttribute('data-closing');
+
+  const setOpen = (open: boolean) => {
+    if (open) {
+      menu.removeAttribute('data-closing');
+      menu.hidden = false;
+    } else if (isOpen()) {
+      // Ховаємо після анімації згортання
+      menu.setAttribute('data-closing', '');
+      menu.addEventListener('animationend', () => {
+        if (menu.hasAttribute('data-closing')) {
+          menu.removeAttribute('data-closing');
+          menu.hidden = true;
+        }
+      }, { once: true });
+    }
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', (open ? toggle.dataset.labelClose : toggle.dataset.labelOpen) ?? '');
+  };
+
+  toggle.addEventListener('click', () => setOpen(!isOpen()));
+
+  const onScroll = () => navbar.toggleAttribute('data-scrolled', window.scrollY > 0);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  menu.querySelectorAll('.menu__link').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && isOpen() && setOpen(false));
+  document.addEventListener('click', (e) => {
+    if (isOpen() && !navbar.contains(e.target as Node)) setOpen(false);
+  });
+</script>

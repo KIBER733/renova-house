@@ -1,0 +1,70 @@
+---
+import Button from './ui/Button.astro';
+import cookies from '../data/cookies';
+---
+
+<!-- CookieBanner: показується, доки користувач не обрав Accept / Decline -->
+<div class="cookie" data-cookie-banner data-key={cookies.storageKey} role="dialog" aria-live="polite" hidden>
+  <p class="body">
+    {cookies.text} <a class="cookie__link link" href={cookies.link.href}>{cookies.link.label}</a>.
+  </p>
+  <div class="cookie__buttons">
+    <Button variant="reverse" data-cookie="accepted">{cookies.accept}</Button>
+    <button class="cookie__text-btn" type="button" data-cookie="declined">{cookies.decline}</button>
+  </div>
+</div>
+
+<style>
+  .cookie {
+    position: fixed;
+    left: var(--container-padding);
+    right: var(--container-padding);
+    bottom: var(--container-padding);
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-20);
+    max-width: var(--cookie-width);
+    padding: var(--space-20);
+    background: var(--color-100);
+    color: var(--color-500);
+    animation: cookie-in var(--duration) ease-out;
+  }
+  .cookie[hidden] { display: none; }
+  @keyframes cookie-in { from { opacity: 0; } }
+
+  .cookie__link { color: var(--color-brand); }
+
+  .cookie__buttons {
+    display: flex;
+    align-items: center;
+    gap: var(--space-20);
+  }
+
+  /* TextButton з UI Kit */
+  .cookie__text-btn {
+    padding: 0;
+    font-size: var(--button-size);
+    line-height: var(--button-lh);
+    letter-spacing: var(--button-ls);
+    color: var(--color-brand);
+    transition: color var(--duration);
+  }
+  .cookie__text-btn:hover { color: var(--color-500); }
+  .cookie__text-btn:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+</style>
+
+<script>
+  const banner = document.querySelector<HTMLElement>('[data-cookie-banner]');
+  if (banner) {
+    const key = banner.dataset.key!;
+    if (!localStorage.getItem(key)) banner.hidden = false;
+    banner.querySelectorAll<HTMLElement>('[data-cookie]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        localStorage.setItem(key, btn.dataset.cookie!);
+        banner.hidden = true;
+      }),
+    );
+  }
+</script>

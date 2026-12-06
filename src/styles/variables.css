@@ -1,0 +1,113 @@
+/* Токени з Figma UI Kit. Mobile-first: базові значення — mobile (390), desktop — від 1024px. */
+
+:root {
+  /* Кольори */
+  --color-100: #ffffff;
+  --color-200: #f4f4f4;
+  --color-300: #afafaf;
+  --color-400: #4c4c4c;
+  --color-500: #111111;
+  --color-brand: #c99465;
+  --color-error: #db5a5c;
+
+  /* Шрифти */
+  --font-heading: 'Outfit Variable', system-ui, sans-serif;
+  --font-body: 'Inter Tight Variable', system-ui, sans-serif;
+
+  /* Стилі тексту (mobile) */
+  --h1-size: clamp(42px, calc(27.22px + 3.791vw), 100px); /* плавно: 42px@390 → 100px@1920 */
+  --h1-weight: 500;
+  --h1-lh: 0.9;
+  --h1-ls: -0.07em;
+
+  --h2-size: 30px;
+  --h2-weight: 400;
+  --h2-lh: 0.9;
+  --h2-ls: -0.05em;
+
+  --subtitle-size: 18px;
+  --subtitle-lh: 1.2;
+
+  --body-size: 16px;
+  --body-lh: 1.25;
+
+  --button-size: 20px;
+  --button-lh: 1.2;
+  --button-ls: -0.02em;
+
+  --caption-size: 12px;
+  --caption-weight: 500;
+  --caption-lh: 1;
+
+  --nav-size: 16px;
+  --nav-lh: 1;
+
+  /* Відступи */
+  --space-10: 10px;
+  --space-20: 20px;
+  --space-40: 40px;
+  --space-80: 80px;
+  --container-padding: 20px;   /* бокові поля */
+  --section-padding: 100px;    /* вертикальний відступ секції */
+  --headline-gap: 40px;        /* заголовок секції → контент */
+  --grid-gap: 20px;            /* між картками */
+
+  /* Компоненти (UI Kit) */
+  --button-height: 70px;
+  --button-padding-x: 30px;
+  --aside-width: 526px;        /* права колонка desktop (Hero info, Specs) */
+  --overlay: rgb(0 0 0 / 0.3);
+  --overlay-popup: rgb(0 0 0 / 0.5);
+  --hero-gradient: linear-gradient(to bottom, var(--overlay) 0%, transparent 25%, transparent 45%, var(--overlay-popup) 100%);
+  --headline-text-width: 364px; /* опис праворуч від заголовка секції */
+  --card-title-width: 386px;   /* заголовок картки Service */
+  --card-text-width: 360px;    /* текст картки Service */
+  --cta-title-width: 300px;    /* заголовок CTA-картки */
+  --cta-image-opacity: 0.3;
+  --media-ratio: 16 / 9;       /* усі фото й відео */
+  --line-thick: 2px;           /* лінія слайдера до/після, ліва лінія цитати */
+  --dot-size: 4px;             /* розділювач тегів у картці проєкту */
+  --play-size: 60px;
+  --text-max-width: 400px;     /* заголовок картки проєкту, Scope */
+  --author-width: 280px;
+  --video-width: 1254px;       /* поп-ап відео */
+  --faq-title-width: 800px;
+  --avatar-size: 180px;        /* фото інженера в FAQ */
+  --banner-ratio: 16 / 9;      /* банер перед формою: 21:9 на desktop */
+  --cta-text-width: 708px;
+  --footer-brand-size: 16.4vw; /* напис «Renova House» у футері: 64px@390, 334px@1920 */
+  --display-size: var(--footer-brand-size); /* «404» — той самий розмір */
+  --divider-light: color-mix(in srgb, var(--color-100) 50%, transparent); /* лінії на бренд-фоні */
+  --icon-size: 24px;
+  --icon-big-size: 64px;
+  --icon-button-size: 32px;
+  --success-size: 120px;
+  --logo-height: 20px;
+  --panel-width: 950px;        /* панель форми */
+  --form-width: 586px;
+  --privacy-width: 1072px;
+  --cookie-width: 400px;    /* колонка тексту Privacy Policy */
+  --radius-full: 999px;
+  --duration: 0.2s;
+  --duration-line: 0.4s;   /* лінія під посиланням */
+  --duration-swipe: 1s;    /* заливка кнопки */
+  --duration-menu: 0.5s;   /* розгортання меню */
+  --duration-reveal: 0.6s; /* поява елементів */
+  --reveal-shift: 30px;    /* зсув при появі */
+  --reveal-stagger: 0.1s;  /* затримка між елементами */
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --h2-size: 48px;
+    --subtitle-size: 24px;
+    --caption-size: 14px;
+
+    --container-padding: 60px;
+    --section-padding: 200px;
+    --headline-gap: 100px;
+    --logo-height: 24px;
+    --banner-ratio: 21 / 9;
+    --footer-brand-size: 17.4vw;
+  }
+}
