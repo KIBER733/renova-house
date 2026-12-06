@@ -3,6 +3,7 @@ import '../styles/global.css';
 import site from '../data/site.json';
 import nav from '../data/navbar';
 import contact from '../data/contact';
+import { withBase } from '../utils/url';
 import CookieBanner from '../components/CookieBanner.astro';
 import ScrollReveal from '../components/ScrollReveal.astro';
 
@@ -21,7 +22,7 @@ const pageDescription = description ?? site.home.description;
 
 const base = Astro.site ?? Astro.url; // site з astro.config
 const canonical = new URL(Astro.url.pathname, base);
-const ogImage = new URL(site.ogImage.src, base);
+const ogImage = new URL(withBase(site.ogImage.src), base);
 
 // Структуровані дані для пошуковиків — лише на головній
 const email = contact.contacts.find((c) => c.href?.startsWith('mailto:'))?.value;
@@ -30,19 +31,19 @@ const jsonLd = isHome && {
   '@graph': [
     {
       '@type': 'WebSite',
-      '@id': new URL('/#website', base).href,
-      url: new URL('/', base).href,
+      '@id': new URL(withBase('/#website'), base).href,
+      url: new URL(withBase('/'), base).href,
       name: site.name,
       inLanguage: site.lang,
     },
     {
       '@type': site.business.type,
-      '@id': new URL('/#business', base).href,
+      '@id': new URL(withBase('/#business'), base).href,
       name: site.name,
       description: site.business.description,
-      url: new URL('/', base).href,
+      url: new URL(withBase('/'), base).href,
       image: ogImage.href,
-      logo: new URL(site.favicon, base).href,
+      logo: new URL(withBase(site.favicon), base).href,
       telephone: nav.phone.href.replace('tel:', ''),
       email,
       address: { '@type': 'PostalAddress', ...site.business.address },
@@ -65,10 +66,10 @@ const jsonLd = isHome && {
     <meta name="description" content={pageDescription} />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
     {!noindex && <link rel="canonical" href={canonical} />}
-    <link rel="sitemap" href="/sitemap.xml" />
+    <link rel="sitemap" href={withBase('/sitemap.xml')} />
 
-    <link rel="icon" type="image/png" sizes="64x64" href={site.favicon} />
-    <link rel="apple-touch-icon" href={site.favicon} />
+    <link rel="icon" type="image/png" sizes="64x64" href={withBase(site.favicon)} />
+    <link rel="apple-touch-icon" href={withBase(site.favicon)} />
     <meta name="theme-color" content={site.themeColor} />
 
     <!-- Open Graph -->

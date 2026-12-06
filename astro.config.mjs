@@ -2,5 +2,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://renova-house.ua', // абсолютні URL для OG-тегів
+  // GitHub Pages. Для власного домену: site — домен, base прибрати
+  site: 'https://kiber733.github.io',
+  base: '/renova-house',
 });

@@ -1,3 +1,4 @@
+import { withBase } from '../utils/url';
 import image from '../assets/images/hero.jpg';
 
 type Link = { text: string; href: string };
@@ -16,7 +17,7 @@ export default {
       blocks: [
         [[
           'Renova House ("we," "our," or "us") operates ',
-          { text: 'renova-house.ua', href: '/' },
+          { text: 'renova-house.ua', href: withBase('/') },
           ' (the "Service"). This page informs you of our policies regarding the collection, use, and disclosure of personal data when you use our Service and the choices you have associated with that data.',
         ]],
       ],
@@ -104,9 +105,9 @@ export default {
     {
       title: '11. Contact Us',
       blocks: [
-        [['If you have any questions about this ', { text: 'Privacy Policy', href: '/privacy' }, ', please contact us:']],
+        [['If you have any questions about this ', { text: 'Privacy Policy', href: withBase('/privacy') }, ', please contact us:']],
         [['By email: ', { text: 'info@renova-house.ua', href: 'mailto:info@renova-house.ua' }]],
-        [['By visiting this page on our ', { text: 'website', href: '/#contact' }]],
+        [['By visiting this page on our ', { text: 'website', href: withBase('/#contact') }]],
       ],
     },
   ] as { title: string; blocks: Block[] }[],

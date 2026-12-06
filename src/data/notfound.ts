@@ -1,3 +1,4 @@
+import { withBase } from '../utils/url';
 export default {
   meta: {
     title: 'Page not found',
@@ -5,5 +6,5 @@ export default {
   },
   code: '404',
   text: 'Page doesn’t exist',
-  button: { label: 'Back home', href: '/' },
+  button: { label: 'Back home', href: withBase('/') },
 };

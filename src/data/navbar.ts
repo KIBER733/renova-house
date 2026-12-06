@@ -1,3 +1,4 @@
+import { withBase } from '../utils/url';
 import logo from '../assets/icons/logo.svg';
 import instagram from '../assets/icons/instagram.svg';
 import facebook from '../assets/icons/facebook.svg';
@@ -5,16 +6,16 @@ import youtube from '../assets/icons/youtube.svg';
 import linkedin from '../assets/icons/linkedin.svg';
 
 export default {
-  logo: { src: logo, alt: 'Renova House', href: '/' },
+  logo: { src: logo, alt: 'Renova House', href: withBase('/') },
   phone: { label: '+380 (97) 333-33-33', href: 'tel:+380973333333' },
   menuLabel: 'Open menu',
   closeLabel: 'Close menu',
   links: [
-    { label: 'Services', href: '/#services' },
-    { label: 'Projects', href: '/#results' },
-    { label: 'Why we', href: '/#trust' },
-    { label: 'FAQ', href: '/#faq' },
-    { label: 'Contact us', href: '/#contact' },
+    { label: 'Services', href: withBase('/#services') },
+    { label: 'Projects', href: withBase('/#results') },
+    { label: 'Why we', href: withBase('/#trust') },
+    { label: 'FAQ', href: withBase('/#faq') },
+    { label: 'Contact us', href: withBase('/#contact') },
   ],
   socialTitle: 'Follow us',
   social: [

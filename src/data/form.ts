@@ -1,3 +1,4 @@
+import { withBase } from '../utils/url';
 import phone from '../assets/icons/phone.svg';
 import telegram from '../assets/icons/telegram.svg';
 import viber from '../assets/icons/viber.svg';
@@ -27,7 +28,7 @@ export default {
     { value: 'viber', label: 'Viber', icon: viber },
   ],
   submit: 'Get estimate',
-  privacy: { text: 'By clicking the button, you agree to the', link: 'Privacy Policy', href: '/privacy' },
+  privacy: { text: 'By clicking the button, you agree to the', link: 'Privacy Policy', href: withBase('/privacy') },
   success: {
     title: 'Thanks!',
     icon: badge,
