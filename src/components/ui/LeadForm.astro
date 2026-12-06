@@ -5,14 +5,21 @@ import form from '../../data/form';
 interface Props {
   /** id заголовка — для aria-labelledby поп-апу */
   titleId?: string;
+  /** Звідки заявка (form.sources) */
+  source: keyof typeof form.sources;
 }
-const { titleId } = Astro.props;
+const { titleId, source } = Astro.props;
 ---
 
 <!-- Форма заявки: поп-ап і блок CTA. Кнопка активна, коли заповнено всі поля й обрано спосіб зв'язку -->
-<div class="lead-wrap" data-lead-form>
+<div class="lead-wrap" data-lead-form data-endpoint={form.endpoint} data-thanks={form.thanksHref} data-source={form.sources[source]} data-sending={form.sending}>
   <form class="lead" novalidate>
     <h2 class="h2" id={titleId}>{form.title}</h2>
+    <!-- Пастка для ботів: люди це поле не бачать -->
+    <div class="lead__trap" aria-hidden="true">
+      <input name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
     <div class="lead__content">
       <div class="lead__inputs">
         <input class="lead__field" name="name" type="text" autocomplete="name" required placeholder={form.fields.name.placeholder} aria-label={form.fields.name.placeholder} />
@@ -43,22 +50,12 @@ const { titleId } = Astro.props;
       </fieldset>
 
       <Button type="submit" class="lead__submit" disabled>{form.submit}</Button>
+      <p class="lead__error caption" role="alert" hidden>{form.error}</p>
       <p class="lead__privacy caption">
         {form.privacy.text} <a class="link" href={form.privacy.href}>{form.privacy.link}</a>
       </p>
     </div>
   </form>
-
-  <div class="lead lead--success" hidden>
-    <h2 class="h2">{form.success.title}</h2>
-    <div class="lead__content">
-      <div class="lead__badge">
-        <img src={form.success.icon.src} width={form.success.icon.width} height={form.success.icon.height} alt="" />
-      </div>
-      <p class="body">{form.success.text}</p>
-      <Button class="lead__submit" data-lead-ok>{form.success.button}</Button>
-    </div>
-  </div>
 </div>
 
 <style>
@@ -78,7 +75,16 @@ const { titleId } = Astro.props;
     max-width: var(--form-width);
     text-align: center;
   }
-  .lead[hidden] { display: none; }
+
+  .lead__trap {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .lead__error { color: var(--color-error); }
 
   .lead__content {
     display: flex;
@@ -171,23 +177,15 @@ const { titleId } = Astro.props;
   .lead__content > :global(.lead__submit) { width: 100%; }
 
   .lead__privacy a { color: var(--color-brand); }
-
-  .lead__badge {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: var(--success-size);
-    height: var(--success-size);
-    border: 1px solid var(--color-brand);
-    border-radius: var(--radius-full);
-  }
 </style>
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-lead-form]').forEach((wrap) => {
     const form = wrap.querySelector('form')!;
-    const success = wrap.querySelector<HTMLElement>('.lead--success')!;
+    const error = wrap.querySelector<HTMLElement>('.lead__error')!;
     const submit = form.querySelector<HTMLButtonElement>('[type="submit"]')!;
+    const submitLabel = submit.textContent;
+    let sending = false;
     const topic = form.elements.namedItem('topic') as HTMLSelectElement;
 
     const name = form.elements.namedItem('name') as HTMLInputElement;
@@ -210,35 +208,64 @@ const { titleId } = Astro.props;
       phone.setCustomValidity(isPhone(phone.value) ? '' : 'invalid');
       const data = new FormData(form);
       const filled = ['topic', 'contact'].every((k) => String(data.get(k) ?? '').trim());
-      submit.disabled = !(filled && name.validity.valid && phone.validity.valid);
+      submit.disabled = sending || !(filled && name.validity.valid && phone.validity.valid);
     };
 
     const reset = (value?: string) => {
       form.reset();
       if (value) topic.value = value;
-      form.hidden = false;
-      success.hidden = true;
-      wrap.style.minHeight = '';
+      error.hidden = true;
       update();
     };
 
     form.addEventListener('input', update);
     form.addEventListener('change', update);
 
-    form.addEventListener('submit', (e) => {
+    const setSending = (value: boolean) => {
+      sending = value;
+      submit.textContent = value ? wrap.dataset.sending! : submitLabel;
+      update();
+    };
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      update();
       if (submit.disabled) return;
-      // TODO: відправка заявки на сервер
-      wrap.style.minHeight = wrap.offsetHeight + 'px'; // без стрибка висоти
-      form.hidden = true;
-      success.hidden = false;
+
+      const data = new FormData(form);
+      const contact = form.querySelector<HTMLInputElement>('[name="contact"]:checked')!;
+      const body = JSON.stringify({
+        name: name.value.trim(),
+        phone: phone.value.trim(),
+        // Форма · тема · спосіб зв'язку
+        service: [wrap.dataset.source, topic.selectedOptions[0].text, contact.parentElement!.textContent!.trim()].join(' · '),
+        website: data.get('website'),
+      });
+
+      error.hidden = true;
+      setSending(true);
+      try {
+        // text/plain — простий запит, браузер не надсилає CORS-preflight
+        const response = await fetch(wrap.dataset.endpoint!, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body,
+          signal: AbortSignal.timeout(30000),
+        });
+        // Apps Script завжди відповідає 200, результат — у полі ok
+        const result = await response.json();
+        if (!result.ok) throw new Error(result.error);
+        window.location.assign(wrap.dataset.thanks!);
+      } catch (err) {
+        console.error(err);
+        error.hidden = false;
+        setSending(false);
+      }
     });
 
-    // OK: у поп-апі закриває його, у блоці — повертає форму
-    wrap.querySelector('[data-lead-ok]')!.addEventListener('click', () => {
-      const dialog = wrap.closest('dialog');
-      if (dialog) dialog.close();
-      reset();
+    // Повернення зі сторінки подяки кнопкою «Назад»
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) { setSending(false); reset(); }
     });
 
     // Поп-ап скидає форму при відкритті й підставляє тему

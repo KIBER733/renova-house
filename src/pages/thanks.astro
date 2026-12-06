@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Button from '../components/ui/Button.astro';
+import page from '../data/thanks';
+---
+
+<BaseLayout title={page.meta.title} description={page.meta.description} noindex>
+  <Navbar theme="light" />
+  <main class="thanks container">
+    <div class="thanks__content">
+      <div class="thanks__badge">
+        <img src={page.icon.src} width={page.icon.width} height={page.icon.height} alt="" />
+      </div>
+      <h1 class="h1">{page.title}</h1>
+      <p class="subtitle">{page.text}</p>
+    </div>
+    <Button variant="reverse" href={page.button.href}>{page.button.label}</Button>
+  </main>
+</BaseLayout>
+
+<style>
+  .thanks {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100svh;
+    padding-top: calc(var(--container-padding) * 2 + var(--icon-button-size)); /* під навбаром */
+    padding-bottom: var(--space-40);
+    background: var(--color-100);
+    color: var(--color-500);
+  }
+
+  .thanks__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-20);
+    margin-block: auto;
+    text-align: center;
+  }
+
+  .thanks__badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--success-size);
+    height: var(--success-size);
+    border: 1px solid var(--color-brand);
+    border-radius: var(--radius-full);
+  }
+
+  @media (min-width: 1024px) {
+    .thanks { padding-bottom: var(--container-padding); }
+  }
+</style>

@@ -3,9 +3,12 @@ import phone from '../assets/icons/phone.svg';
 import telegram from '../assets/icons/telegram.svg';
 import viber from '../assets/icons/viber.svg';
 import arrow from '../assets/icons/arrow-up.svg';
-import badge from '../assets/icons/badge.svg';
 
 export default {
+  // Google Apps Script: таблиця «Заявки» + Telegram
+  endpoint: 'https://script.google.com/macros/s/AKfycbznGCC5mfEeC-cZx4QGq4oXYpkWuFN0vlDmJnY5qsAZ6p7Xf_a3k0w8eOcblh-qZgqk/exec',
+  thanksHref: withBase('/thanks/'),
+  sources: { popup: 'Попап', contacts: 'Контакти' }, // назви для таблиці
   closeLabel: 'Close form',
   title: 'Get your estimate',
   fields: {
@@ -28,11 +31,7 @@ export default {
     { value: 'viber', label: 'Viber', icon: viber },
   ],
   submit: 'Get estimate',
+  sending: 'Sending…',
+  error: 'Something went wrong. Please try again or call us.',
   privacy: { text: 'By clicking the button, you agree to the', link: 'Privacy Policy', href: withBase('/privacy') },
-  success: {
-    title: 'Thanks!',
-    icon: badge,
-    text: 'Our manager will contact you shortly. Have a great day!',
-    button: 'OK',
-  },
 };
