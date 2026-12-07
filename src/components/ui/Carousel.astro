@@ -7,7 +7,7 @@ interface Props {
 const { count, tone = 'light' } = Astro.props;
 ---
 
-<!-- Mobile: перший дочірній елемент (сітка карток) стає каруселлю + Bullets з UI Kit. Desktop — звичайна сітка -->
+<!-- Mobile: перший дочірній елемент (сітка карток) стає каруселлю + Bullets з UI Kit. Планшет і desktop — звичайна сітка -->
 <div class:list={['carousel', `carousel--${tone}`]} data-carousel>
   <slot />
   <div class="carousel__dots" aria-hidden="true">
@@ -58,7 +58,7 @@ const { count, tone = 'light' } = Astro.props;
     border-color: var(--color-brand);
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 744px) {
     .carousel { display: contents; }
 
     .carousel > :global(:first-child) {

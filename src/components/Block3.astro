@@ -101,6 +101,27 @@ const CtaIcon = cta.icon as any;
   .services__cta-title { max-width: var(--cta-title-width); }
   .services__cta > :global(.btn) { position: relative; width: 100%; } /* mobile — на всю ширину */
 
+  /* Планшет: сітка по 2 картки в ряд */
+  @media (min-width: 744px) {
+    /* Лінії 1px: верх і ліво — у сітки, право і низ — у кожної клітинки */
+    .services__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--color-400);
+      border-left: 1px solid var(--color-400);
+    }
+    .services__cell,
+    .services__cell + .services__cell {
+      margin-left: 0;
+      border-top: 0;
+      border-left: 0;
+    }
+    .services__cta {
+      grid-column: span 2;
+      aspect-ratio: 2; /* висота як у звичайної картки */
+    }
+    .services__cta > :global(.btn) { width: auto; }
+  }
+
   @media (min-width: 1024px) {
     .services__headline {
       flex-direction: row;
@@ -114,23 +135,10 @@ const CtaIcon = cta.icon as any;
       width: var(--headline-text-width);
     }
 
-    /* Лінії 1px: верх і ліво — у сітки, право і низ — у кожної клітинки */
-    .services__grid {
-      grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--color-400);
-      border-left: 1px solid var(--color-400);
-    }
-    .services__cell,
-    .services__cell + .services__cell {
-      margin-left: 0;
-      border-top: 0;
-      border-left: 0;
-    }
+  }
 
-    .services__cta {
-      grid-column: span 2;
-      aspect-ratio: auto;
-    }
-    .services__cta > :global(.btn) { width: auto; }
+  @media (min-width: 1440px) {
+    .services__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .services__cta { aspect-ratio: auto; }
   }
 </style>

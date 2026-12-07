@@ -94,7 +94,13 @@ import contact from '../data/contact';
     background: var(--color-100);
   }
 
+  /* Великий планшет: контакти, під ними форма */
   @media (min-width: 1024px) {
+    .contact__info,
+    .contact__form { padding-block: var(--headline-gap); }
+  }
+
+  @media (min-width: 1440px) {
     /* Дві рівні половини: інфо — від краю до краю з полями 60, форма — біла половина */
     .contact {
       display: grid;

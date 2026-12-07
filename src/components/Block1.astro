@@ -100,8 +100,38 @@ import hero from '../data/hero';
     gap: var(--space-10);
   }
 
+  /* Планшет: заголовок зліва, контент справа, кнопки в ряд */
+  @media (min-width: 744px) {
+    .hero__inner {
+      display: grid;
+      grid-template-columns: minmax(min-content, 5fr) minmax(0, 6fr);
+      align-content: end;
+      align-items: end;
+    }
+
+    .hero__buttons { flex-direction: row; }
+    .hero .hero__buttons > :global(*) {
+      flex: 1 1 0;
+      padding-inline: 0; /* ширину дає колонка */
+    }
+  }
+
+  /* Великий планшет (iPad Pro): заголовок над контентом */
   @media (min-width: 1024px) {
     .hero__inner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-40);
+    }
+
+    .hero__info { gap: var(--space-40); }
+    .hero__options { flex-wrap: nowrap; }
+    .hero__option { flex: 1 1 0; }
+    .hero__buttons { gap: var(--space-20); }
+  }
+
+  @media (min-width: 1440px) {
+    .hero__inner {
+      display: flex;
       flex-direction: row;
       justify-content: space-between;
       align-items: flex-end;
@@ -112,19 +142,9 @@ import hero from '../data/hero';
 
     .hero__info {
       flex-shrink: 0;
-      gap: var(--space-40);
       width: var(--aside-width);
     }
 
     .hero__text { text-align: justify; }
-
-    .hero__options { flex-wrap: nowrap; }
-    .hero__option { flex: 1 1 0; }
-
-    .hero__buttons {
-      flex-direction: row;
-      gap: var(--space-20);
-    }
-    .hero__buttons > :global(*) { flex: 1 1 0; }
   }
 </style>

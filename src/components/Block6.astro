@@ -95,14 +95,6 @@ const { help } = faq;
   }
 
   @media (min-width: 1024px) {
-    /* Ті самі колонки, що й у списку: блок з інженером — над 06–10 */
-    .faq__headline {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: var(--container-padding); /* 60px, як поля по краях */
-      align-items: start;
-    }
-
     .faq__help { flex-wrap: nowrap; }
 
     .faq__avatar {
@@ -126,6 +118,16 @@ const { help } = faq;
       grid-template-rows: repeat(var(--rows), auto);
       grid-auto-flow: column;
       column-gap: var(--container-padding); /* 60px, як поля по краях */
+    }
+  }
+
+  @media (min-width: 1440px) {
+    /* Ті самі колонки, що й у списку: блок з інженером — над 06–10 */
+    .faq__headline {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--container-padding); /* 60px, як поля по краях */
+      align-items: start;
     }
   }
 </style>
