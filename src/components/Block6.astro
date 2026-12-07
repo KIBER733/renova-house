@@ -94,8 +94,9 @@ const { help } = faq;
     gap: var(--space-20);
   }
 
-  @media (min-width: 1024px) {
-    .faq__help { flex-wrap: nowrap; }
+  /* Планшет: блок з інженером і опис — в один ряд */
+  @media (min-width: 744px) {
+    .faq__help { flex-wrap: nowrap; flex-shrink: 0; }
 
     .faq__avatar {
       flex: 0 0 var(--avatar-size);
@@ -109,10 +110,12 @@ const { help } = faq;
     }
 
     .faq__text {
-      flex-shrink: 0;
-      width: var(--headline-text-width);
+      flex: 0 1 var(--headline-text-width);
+      min-width: 0;
     }
+  }
 
+  @media (min-width: 1024px) {
     .faq__list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-template-rows: repeat(var(--rows), auto);

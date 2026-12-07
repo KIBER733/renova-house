@@ -62,7 +62,6 @@ import hero from '../data/hero';
   }
 
   .hero__title {
-    font-size: var(--hero-title-size);
     text-transform: uppercase;
   }
   .hero__title span { display: block; }
@@ -103,41 +102,23 @@ import hero from '../data/hero';
     gap: var(--space-10);
   }
 
-  /* Планшет: заголовок зліва, контент справа, кнопки в ряд */
+  /* Планшет: заголовок над контентом, кнопки в ряд */
   @media (min-width: 744px) {
-    .hero__inner {
-      display: grid;
-      grid-template-columns: minmax(min-content, 1fr) minmax(0, 1fr);
-      align-content: end;
-      align-items: end;
-    }
-
-    .hero__title span { display: inline; } /* суцільний текст: «price and / deadline» */
-
-    .hero__buttons { flex-direction: row; }
-    .hero .hero__buttons > :global(*) {
-      flex: 1 1 0;
-      padding-inline: 0; /* ширину дає колонка */
-    }
-  }
-
-  /* Великий планшет (iPad Pro): заголовок над контентом */
-  @media (min-width: 1024px) {
-    .hero__inner {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-40);
-    }
-
-    .hero__title span { display: block; }
+    .hero__inner,
     .hero__info { gap: var(--space-40); }
+
     .hero__options { flex-wrap: nowrap; }
     .hero__option { flex: 1 1 0; }
-    .hero__buttons { gap: var(--space-20); }
+
+    .hero__buttons {
+      flex-direction: row;
+      gap: var(--space-20);
+    }
+    .hero__buttons > :global(*) { flex: 1 1 0; }
   }
 
   @media (min-width: 1440px) {
     .hero__inner {
-      display: flex;
       flex-direction: row;
       justify-content: space-between;
       align-items: flex-end;

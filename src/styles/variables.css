@@ -16,7 +16,6 @@
 
   /* Стилі тексту (mobile) */
   --h1-size: min(10.77vw, clamp(42px, calc(27.22px + 3.791vw), 100px)); /* плавно: 42px@390 → 100px@1920; вужче 390 — пропорційно екрану */
-  --hero-title-size: var(--h1-size);
   --h1-weight: 500;
   --h1-lh: 0.9;
   --h1-ls: -0.07em;
@@ -103,7 +102,6 @@
 @media (min-width: 744px) {
   :root {
     --h1-size: 82px;         /* = розмір на 1440 */
-    --hero-title-size: 56px; /* заголовок Hero ділить ряд з контентом */
     --h2-size: 48px;
     --subtitle-size: 24px;
     --caption-size: 14px;
@@ -116,7 +114,6 @@
 
 @media (min-width: 1024px) {
   :root {
-    --hero-title-size: var(--h1-size);
     --container-padding: 60px;
     --section-padding: 200px;
     --headline-gap: 100px;
