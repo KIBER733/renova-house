@@ -66,6 +66,10 @@ import xp from '../data/xp';
   }
 
   @media (min-width: 1024px) {
+    .xp__grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  @media (min-width: 1440px) {
     .xp__headline {
       flex-direction: row;
       justify-content: space-between;
@@ -77,7 +81,5 @@ import xp from '../data/xp';
       flex-shrink: 0;
       width: var(--headline-text-width);
     }
-
-    .xp__grid { grid-template-columns: repeat(4, 1fr); }
   }
 </style>

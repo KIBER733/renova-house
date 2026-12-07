@@ -9,7 +9,7 @@ import hero from '../data/hero';
 
   <div class="hero__inner container">
     <h1 class="hero__title h1">
-      {hero.title.map((line) => <span>{line}</span>)}
+      {hero.title.map((line) => <span>{line} </span>)}
     </h1>
 
     <div class="hero__info">
@@ -61,7 +61,10 @@ import hero from '../data/hero';
     padding-bottom: var(--container-padding);
   }
 
-  .hero__title { text-transform: uppercase; }
+  .hero__title {
+    font-size: var(--hero-title-size);
+    text-transform: uppercase;
+  }
   .hero__title span { display: block; }
 
   .hero__info {
@@ -104,10 +107,12 @@ import hero from '../data/hero';
   @media (min-width: 744px) {
     .hero__inner {
       display: grid;
-      grid-template-columns: minmax(min-content, 5fr) minmax(0, 6fr);
+      grid-template-columns: minmax(min-content, 1fr) minmax(0, 1fr);
       align-content: end;
       align-items: end;
     }
+
+    .hero__title span { display: inline; } /* суцільний текст: «price and / deadline» */
 
     .hero__buttons { flex-direction: row; }
     .hero .hero__buttons > :global(*) {
@@ -123,6 +128,7 @@ import hero from '../data/hero';
       gap: var(--space-40);
     }
 
+    .hero__title span { display: block; }
     .hero__info { gap: var(--space-40); }
     .hero__options { flex-wrap: nowrap; }
     .hero__option { flex: 1 1 0; }
