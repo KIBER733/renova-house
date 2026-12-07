@@ -21,6 +21,7 @@ body {
   -webkit-font-smoothing: antialiased;
   user-select: none; /* текст без дії не виділяється */
 }
+main { overflow-x: clip; } /* без горизонтального скролу */
 a, input, textarea, select { user-select: text; }
 img, picture, svg, video { display: block; max-width: 100%; }
 input, button, textarea, select { font: inherit; color: inherit; }

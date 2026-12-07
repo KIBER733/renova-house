@@ -150,12 +150,12 @@ const { titleId, source } = Astro.props;
   .lead__radio {
     flex: 1 1 0;
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column; /* підпис під іконкою */
     align-items: center;
     justify-content: center;
-    gap: 4px var(--space-10);
-    height: var(--button-height);
-    padding-inline: var(--space-20);
+    gap: var(--space-10);
+    min-height: var(--button-height);
+    padding-inline: var(--space-10);
     border: 1px solid var(--color-300);
     cursor: pointer;
     transition: border-color var(--duration);

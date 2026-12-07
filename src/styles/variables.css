@@ -15,7 +15,7 @@
   --font-body: 'Inter Tight Variable', system-ui, sans-serif;
 
   /* Стилі тексту (mobile) */
-  --h1-size: clamp(42px, calc(27.22px + 3.791vw), 100px); /* плавно: 42px@390 → 100px@1920 */
+  --h1-size: min(10.77vw, clamp(42px, calc(27.22px + 3.791vw), 100px)); /* плавно: 42px@390 → 100px@1920; вужче 390 — пропорційно екрану */
   --h1-weight: 500;
   --h1-lh: 0.9;
   --h1-ls: -0.07em;
@@ -73,6 +73,7 @@
   --video-width: 1254px;       /* поп-ап відео */
   --faq-title-width: 800px;
   --avatar-size: 180px;        /* фото інженера в FAQ */
+  --avatar-min-size: 100px;    /* вужче — фото стає над текстом */
   --banner-ratio: 16 / 9;      /* банер перед формою: 21:9 на desktop */
   --cta-text-width: 708px;
   --footer-brand-size: 16.4vw; /* напис «Renova House» у футері: 64px@390, 334px@1920 */
