@@ -1,0 +1,76 @@
+{
+  "items": [
+    {
+      "type": "Full renovation",
+      "timeline": "9 weeks",
+      "budget": "from $20,000",
+      "title": "Two-bedroom apartment — 58 m², Renova House",
+      "text": "Completed a full turnkey renovation featuring black aluminum-framed panoramic windows and smooth matte-painted walls. Built a custom microcement fireplace surround with concealed TV wiring and recessed ceiling spotlights. Finished the flooring with wide-plank natural oak engineered hardwood.",
+      "before": "/images/results/p1-before.jpg",
+      "after": "/images/results/p1-after.jpg"
+    },
+    {
+      "type": "Designer renovation",
+      "timeline": "6 weeks",
+      "budget": "from $10,000",
+      "title": "Compact Industrial Kitchen Studio — 16 m²",
+      "text": "Executed a full renovation zoning the prep area and dining island in a minimalist industrial aesthetic. Finished the backsplash wall in moisture-resistant concrete-effect plaster and poured seamless microcement flooring. Installed dark wood-veneer cabinetry topped with dark terrazzo countertops and integrated glass-cabinet lighting.",
+      "before": "/images/results/p2-before.jpg",
+      "after": "/images/results/p2-after.jpg"
+    },
+    {
+      "type": "Full renovation",
+      "timeline": "2 months",
+      "budget": "from $30,000",
+      "title": "Scandinavian Open-Plan Kitchen & Living Area — 28 m²",
+      "text": "Reconfigured the layout to merge the dining and lounge zones alongside a complete upgrade of mechanical and electrical systems. Clad the ceiling and floor in natural oak veneer and parquet with integrated black track lighting and recessed fixtures. Installed a custom floor-to-ceiling veneer kitchen with handless cabinetry.",
+      "before": "/images/results/p3-before.jpg",
+      "after": "/images/results/p3-after.jpg"
+    },
+    {
+      "type": "Full renovation",
+      "timeline": "3 months",
+      "budget": "from $15,000",
+      "title": "Lounge & Library with Accent Niche — 22 m²",
+      "text": "Applied textured decorative plaster across the walls, highlighting a deep architectural niche and structural ceiling beams. Laid classic oak herringbone parquet and fitted custom full-height doors and trim in a matching wood tone. Designed a layered lighting scheme with concealed warm LED strips along the floating shelf and built-in bookcases.",
+      "before": "/images/results/p4-before.jpg",
+      "after": "/images/results/p4-after.jpg"
+    },
+    {
+      "type": "Full renovation",
+      "timeline": "9 weeks",
+      "budget": "from $20,000",
+      "title": "Two-bedroom apartment — 58 m², Renova House",
+      "text": "Completed a full turnkey renovation featuring black aluminum-framed panoramic windows and smooth matte-painted walls. Built a custom microcement fireplace surround with concealed TV wiring and recessed ceiling spotlights. Finished the flooring with wide-plank natural oak engineered hardwood.",
+      "before": "/images/results/p1-before.jpg",
+      "after": "/images/results/p1-after.jpg"
+    },
+    {
+      "type": "Designer renovation",
+      "timeline": "6 weeks",
+      "budget": "from $10,000",
+      "title": "Compact Industrial Kitchen Studio — 16 m²",
+      "text": "Executed a full renovation zoning the prep area and dining island in a minimalist industrial aesthetic. Finished the backsplash wall in moisture-resistant concrete-effect plaster and poured seamless microcement flooring. Installed dark wood-veneer cabinetry topped with dark terrazzo countertops and integrated glass-cabinet lighting.",
+      "before": "/images/results/p2-before.jpg",
+      "after": "/images/results/p2-after.jpg"
+    },
+    {
+      "type": "Full renovation",
+      "timeline": "2 months",
+      "budget": "from $30,000",
+      "title": "Scandinavian Open-Plan Kitchen & Living Area — 28 m²",
+      "text": "Reconfigured the layout to merge the dining and lounge zones alongside a complete upgrade of mechanical and electrical systems. Clad the ceiling and floor in natural oak veneer and parquet with integrated black track lighting and recessed fixtures. Installed a custom floor-to-ceiling veneer kitchen with handless cabinetry.",
+      "before": "/images/results/p3-before.jpg",
+      "after": "/images/results/p3-after.jpg"
+    },
+    {
+      "type": "Full renovation",
+      "timeline": "3 months",
+      "budget": "from $15,000",
+      "title": "Lounge & Library with Accent Niche — 22 m²",
+      "text": "Applied textured decorative plaster across the walls, highlighting a deep architectural niche and structural ceiling beams. Laid classic oak herringbone parquet and fitted custom full-height doors and trim in a matching wood tone. Designed a layered lighting scheme with concealed warm LED strips along the floating shelf and built-in bookcases.",
+      "before": "/images/results/p4-before.jpg",
+      "after": "/images/results/p4-after.jpg"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import contacts from '../content/contacts.json'; // редагується в адмінці
 import { withBase } from '../utils/url';
 import image from '../assets/images/hero.jpg';
 
@@ -106,7 +107,7 @@ export default {
       title: '11. Contact Us',
       blocks: [
         [['If you have any questions about this ', { text: 'Privacy Policy', href: withBase('/privacy') }, ', please contact us:']],
-        [['By email: ', { text: 'info@renova-house.ua', href: 'mailto:info@renova-house.ua' }]],
+        [['By email: ', { text: contacts.email, href: `mailto:${contacts.email}` }]],
         [['By visiting this page on our ', { text: 'website', href: withBase('/#contact') }]],
       ],
     },

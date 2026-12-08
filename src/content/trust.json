@@ -1,0 +1,44 @@
+{
+  "items": [
+    {
+      "title": "Fixed estimate",
+      "text": "The price is written into the contract and doesn't grow during the project. Any changes are agreed in writing.",
+      "image": ""
+    },
+    {
+      "title": "Deadlines in the contract",
+      "text": "For every day of delay caused by us, we pay a penalty.",
+      "image": "/images/trust-reason.jpg"
+    },
+    {
+      "title": "Personal site manager",
+      "text": "One responsible person is in touch every day and sends photo reports at each stage.",
+      "image": ""
+    },
+    {
+      "title": "Stage-by-stage payment",
+      "text": "You pay only for accepted results, not everything upfront.",
+      "image": ""
+    },
+    {
+      "title": "Up to 5 years warranty",
+      "text": "We fix any defects for free, with written commitments in the contract.",
+      "image": ""
+    },
+    {
+      "title": "In-house teams",
+      "text": "We don't outsource to subcontractors, so we're accountable for quality at every stage.",
+      "image": ""
+    },
+    {
+      "title": "Online monitoring",
+      "text": "An app or chat with photos and videos from the site, so you can follow progress from anywhere.",
+      "image": ""
+    }
+  ],
+  "cta": {
+    "title": "Find out the price of your renovation",
+    "button": "Get estimate",
+    "image": "/images/trust-cta.jpg"
+  }
+}

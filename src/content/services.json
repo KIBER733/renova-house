@@ -1,0 +1,51 @@
+{
+  "items": [
+    {
+      "title": "Cosmetic renovation",
+      "text": "We refresh walls, ceilings and floors, and replace doors and plumbing fixtures. Ideal when you like the layout but the interior looks outdated.",
+      "tag": "From 3 weeks",
+      "icon": "cosmetics",
+      "image": ""
+    },
+    {
+      "title": "Full renovation",
+      "text": "We replace utilities, level all surfaces, install screed and complete the finishing.",
+      "tag": "From 2 months",
+      "icon": "renovation",
+      "image": ""
+    },
+    {
+      "title": "Designer renovation",
+      "text": "We develop the design project, select materials and furniture, and supervise implementation. The result matches the visualization.",
+      "tag": "From 6 weeks",
+      "icon": "design",
+      "image": ""
+    },
+    {
+      "title": "New-build renovation",
+      "text": "We work with apartments from developers, from rough shell to full finishing.",
+      "tag": "From 3 months",
+      "icon": "drawing",
+      "image": ""
+    },
+    {
+      "title": "Redevelopment and permits",
+      "text": "We prepare the project, obtain approvals and support you through the paperwork.",
+      "tag": "From 6 weeks",
+      "icon": "badge",
+      "image": ""
+    },
+    {
+      "title": "Electrical, plumbing, ceilings and flooring",
+      "text": "Individual types of work when you don't need a full renovation.",
+      "tag": "From 1 month",
+      "icon": "cog",
+      "image": ""
+    }
+  ],
+  "cta": {
+    "title": "Not sure what to choose?",
+    "button": "Talk to our engineer",
+    "image": "/images/services-cta.jpg"
+  }
+}

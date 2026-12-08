@@ -20,7 +20,7 @@ const { cta } = trust;
       </div>
     ))}
 
-    <div class="trust__cell trust__cta">
+    <div class="trust__cell trust__cta" style={`--span-2: ${2 - trust.reasons.length % 2}; --span-4: ${4 - trust.reasons.length % 4}`}>
       <Image class="trust__cta-bg" src={cta.image.src} alt={cta.image.alt} widths={[480, 960]} sizes="(min-width: 1024px) 25vw, 100vw" />
       <h3 class="trust__cta-title h2">{cta.title}</h3>
       <Button variant="reverse" data-open-form={cta.button.formTopic}>{cta.button.label}</Button>
@@ -92,10 +92,18 @@ const { cta } = trust;
       border-top: 0;
       border-left: 0;
     }
+    .trust__cta {
+      grid-column: span var(--span-2); /* решта ряду */
+      aspect-ratio: var(--span-2); /* висота як у звичайної картки */
+    }
     .trust__cta > :global(.btn) { width: auto; }
   }
 
   @media (min-width: 1440px) {
     .trust__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .trust__cta {
+      grid-column: span var(--span-4);
+      aspect-ratio: auto;
+    }
   }
 </style>

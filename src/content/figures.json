@@ -1,0 +1,29 @@
+{
+  "items": [
+    {
+      "number": "12",
+      "unit": "years",
+      "description": "In the renovation market"
+    },
+    {
+      "number": "5",
+      "unit": "years",
+      "description": "Warranty on work"
+    },
+    {
+      "number": "850",
+      "unit": "+",
+      "description": "Apartments delivered"
+    },
+    {
+      "number": "98",
+      "unit": "%",
+      "description": "Projects completed on time"
+    },
+    {
+      "number": "40",
+      "unit": "+",
+      "description": "In-house specialists"
+    }
+  ]
+}

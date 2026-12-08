@@ -24,7 +24,7 @@ const CtaIcon = cta.icon as any;
       </div>
     ))}
 
-    <div class="services__cell services__cta">
+    <div class="services__cell services__cta" style={`--span-2: ${2 - services.items.length % 2}; --span-4: ${4 - services.items.length % 4}`}>
       <Image class="services__cta-bg" src={cta.image.src} alt={cta.image.alt} widths={[960, 1280]} sizes="(min-width: 1024px) 50vw, 100vw" />
       <div class="services__cta-top">
         <CtaIcon class="services__cta-icon" aria-hidden="true" />
@@ -116,8 +116,8 @@ const CtaIcon = cta.icon as any;
       border-left: 0;
     }
     .services__cta {
-      grid-column: span 2;
-      aspect-ratio: 2; /* висота як у звичайної картки */
+      grid-column: span var(--span-2); /* решта ряду */
+      aspect-ratio: var(--span-2); /* висота як у звичайної картки */
     }
     .services__cta > :global(.btn) { width: auto; }
   }
@@ -136,6 +136,9 @@ const CtaIcon = cta.icon as any;
     }
 
     .services__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .services__cta { aspect-ratio: auto; }
+    .services__cta {
+      grid-column: span var(--span-4);
+      aspect-ratio: auto;
+    }
   }
 </style>

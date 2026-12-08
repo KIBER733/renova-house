@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import Tag from './Tag.astro';
 
 interface Props {
@@ -6,13 +7,16 @@ interface Props {
   title: string;
   text: string;
   tag: string;
+  /** Фото-фон 30%, необов'язкове */
+  image?: ImageMetadata;
 }
-const { icon, title, text, tag } = Astro.props;
+const { icon, title, text, tag, image } = Astro.props;
 const Icon = icon as any; // SVG-імпорт як компонент — вставляється inline
 ---
 
 <!-- Service з UI Kit (рамку дає сітка) -->
 <article class="service">
+  {image && <Image class="service__bg" src={image} alt="" widths={[480, 960]} sizes="(min-width: 1440px) 25vw, (min-width: 744px) 50vw, 100vw" />}
   <div class="service__top">
     <Icon class="service__icon" aria-hidden="true" />
     <h3 class="service__title h2">{title}</h3>
@@ -25,6 +29,7 @@ const Icon = icon as any; // SVG-імпорт як компонент — вст
 
 <style>
   .service {
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -35,8 +40,19 @@ const Icon = icon as any; // SVG-імпорт як компонент — вст
     color: var(--color-100);
   }
 
+  .service__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: var(--cta-image-opacity);
+    pointer-events: none;
+  }
+
   .service__top,
   .service__bottom {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: flex-start;

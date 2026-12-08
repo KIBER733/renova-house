@@ -1,14 +1,15 @@
 ---
 import '../styles/global.css';
 import site from '../data/site.json';
+import seo from '../content/seo.json';
+import contacts from '../content/contacts.json';
 import nav from '../data/navbar';
-import contact from '../data/contact';
 import { withBase } from '../utils/url';
 import CookieBanner from '../components/CookieBanner.astro';
 import ScrollReveal from '../components/ScrollReveal.astro';
 
 interface Props {
-  /** Назва сторінки; без неї — головна (site.home) */
+  /** Назва сторінки; без неї — головна (src/content/seo.json) */
   title?: string;
   description?: string;
   /** Не індексувати (404) */
@@ -17,15 +18,14 @@ interface Props {
 const { title, description, noindex = false } = Astro.props;
 
 const isHome = !title;
-const pageTitle = isHome ? site.home.title : site.titleTemplate.replace('%s', title);
-const pageDescription = description ?? site.home.description;
+const pageTitle = isHome ? seo.title : site.titleTemplate.replace('%s', title);
+const pageDescription = description ?? seo.description;
 
 const base = Astro.site ?? Astro.url; // site з astro.config
 const canonical = new URL(Astro.url.pathname, base);
 const ogImage = new URL(withBase(site.ogImage.src), base);
 
 // Структуровані дані для пошуковиків — лише на головній
-const email = contact.contacts.find((c) => c.href?.startsWith('mailto:'))?.value;
 const jsonLd = isHome && {
   '@context': 'https://schema.org',
   '@graph': [
@@ -45,8 +45,8 @@ const jsonLd = isHome && {
       image: ogImage.href,
       logo: new URL(withBase(site.favicon), base).href,
       telephone: nav.phone.href.replace('tel:', ''),
-      email,
-      address: { '@type': 'PostalAddress', ...site.business.address },
+      email: contacts.email,
+      address: { '@type': 'PostalAddress', streetAddress: contacts.address, ...site.business.address },
       openingHours: site.business.openingHours,
       areaServed: site.business.areaServed,
       sameAs: nav.social.map((s) => s.href),

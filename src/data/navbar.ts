@@ -1,4 +1,6 @@
 import { withBase } from '../utils/url';
+import header from '../content/header.json'; // редагується в адмінці
+import { telHref } from '../utils/contacts';
 import logo from '../assets/icons/logo.svg';
 import instagram from '../assets/icons/instagram.svg';
 import facebook from '../assets/icons/facebook.svg';
@@ -7,7 +9,7 @@ import linkedin from '../assets/icons/linkedin.svg';
 
 export default {
   logo: { src: logo, alt: 'Renova House', href: withBase('/') },
-  phone: { label: '+380 (97) 333-33-33', href: 'tel:+380973333333' },
+  phone: { label: header.phone, href: telHref(header.phone) },
   menuLabel: 'Open menu',
   closeLabel: 'Close menu',
   links: [

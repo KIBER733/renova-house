@@ -1,0 +1,300 @@
+# Адмін-панель Pages CMS: https://app.pagescms.org
+media:
+  input: public/images
+  output: /images
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+  maxsize: 10MB
+
+settings:
+  config: false # клієнт не бачить редактор цього файлу
+
+content:
+  - name: header
+    label: Шапка
+    type: file
+    path: src/content/header.json
+    operations: { delete: false }
+    fields:
+      - name: phone
+        label: Телефон
+        description: Показується у шапці, меню та внизу сайту. Телефон у блоці контактів змінюється в розділі «Контакти».
+        type: string
+        required: true
+        pattern:
+          regex: '^\+?[0-9 ()\-]{10,25}$'
+          message: 'Введіть телефон, наприклад: +380 (97) 333-33-33'
+
+  - name: hero
+    label: Перший екран
+    type: file
+    path: src/content/hero.json
+    operations: { delete: false }
+    fields:
+      - name: title
+        label: Заголовок
+        description: Кожен новий рядок тут — новий рядок заголовка на сайті.
+        type: text
+        required: true
+      - name: text
+        label: Підзаголовок
+        type: text
+        required: true
+      - name: button
+        label: Текст основної кнопки
+        description: Відкриває форму заявки.
+        type: string
+        required: true
+      - name: buttonSecondary
+        label: Текст другої кнопки
+        description: Веде до блоку з проєктами.
+        type: string
+        required: true
+      - name: image
+        label: Фонове зображення
+        description: Горизонтальне фото, бажано від 2560 px завширшки.
+        type: image
+        required: true
+      - name: imageAlt
+        label: Що зображено на фото
+        description: Короткий опис для пошуковиків і незрячих користувачів. На сайті не видно.
+        type: string
+
+  - name: figures
+    label: Цифри
+    type: file
+    path: src/content/figures.json
+    operations: { delete: false }
+    fields:
+      - name: items
+        label: Картки з цифрами
+        description: У блоці завжди 5 карток.
+        type: object
+        required: true
+        list:
+          min: 5
+          max: 5
+          collapsible:
+            collapsed: true
+            summary: '{number} {unit} — {description}'
+        fields:
+          - name: number
+            label: Число
+            description: Лише цифри, наприклад 850.
+            type: string
+            required: true
+            pattern:
+              regex: '^[0-9]+$'
+              message: Введіть ціле число без пробілів і знаків
+          - name: unit
+            label: Підпис біля числа
+            description: 'Наприклад: years, +, %. Можна залишити порожнім.'
+            type: string
+          - name: description
+            label: Опис
+            description: 'Текст внизу картки, наприклад: Apartments delivered.'
+            type: string
+            required: true
+
+  - name: services
+    label: Послуги (What we do)
+    type: file
+    path: src/content/services.json
+    operations: { delete: false }
+    fields:
+      - name: items
+        label: Послуги
+        type: object
+        required: true
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: '{index}. {title}'
+        fields:
+          - name: title
+            label: Назва
+            type: string
+            required: true
+          - name: text
+            label: Опис
+            type: text
+            required: true
+          - name: tag
+            label: Термін виконання
+            description: 'Наприклад: From 3 weeks.'
+            type: string
+            required: true
+          - name: icon
+            label: Іконка
+            type: select
+            required: true
+            default: cog
+            options:
+              values:
+                - { value: cosmetics, label: Косметичний ремонт }
+                - { value: renovation, label: Капітальний ремонт }
+                - { value: design, label: Дизайн }
+                - { value: drawing, label: Креслення }
+                - { value: badge, label: Документи та дозволи }
+                - { value: cog, label: Шестерня (окремі роботи) }
+          - name: image
+            label: Фото на тлі картки
+            description: Необов'язково. Без фото картка буде чорною.
+            type: image
+      - name: cta
+        label: Блок «Not sure what to choose?»
+        type: object
+        required: true
+        fields:
+          - name: title
+            label: Заголовок
+            type: string
+            required: true
+          - name: button
+            label: Текст кнопки
+            type: string
+            required: true
+          - name: image
+            label: Фото на тлі
+            type: image
+            required: true
+
+  - name: projects
+    label: Проєкти
+    type: file
+    path: src/content/projects.json
+    operations: { delete: false }
+    fields:
+      - name: items
+        label: Проєкти
+        description: Перші 4 видно одразу, решту — після кнопки «Show more». Перший проєкт показується у великому слайдері.
+        type: object
+        required: true
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: '{index}. {title}'
+        fields:
+          - name: title
+            label: Заголовок
+            type: string
+            required: true
+          - name: text
+            label: Опис
+            type: text
+            required: true
+          - name: type
+            label: 'Тег: вид ремонту'
+            description: 'Наприклад: Full renovation.'
+            type: string
+            required: true
+          - name: timeline
+            label: 'Тег: термін'
+            description: 'Наприклад: 9 weeks.'
+            type: string
+            required: true
+          - name: budget
+            label: Бюджет
+            description: 'Наприклад: from $20,000. Можна залишити порожнім.'
+            type: string
+          - name: before
+            label: Фото «до»
+            description: Горизонтальне фото 16:9, знято з того ж місця, що й «після».
+            type: image
+            required: true
+          - name: after
+            label: Фото «після»
+            type: image
+            required: true
+
+  - name: trust
+    label: Переваги (Why clients trust us)
+    type: file
+    path: src/content/trust.json
+    operations: { delete: false }
+    fields:
+      - name: items
+        label: Переваги
+        type: object
+        required: true
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: '{index}. {title}'
+        fields:
+          - name: title
+            label: Назва
+            type: string
+            required: true
+          - name: text
+            label: Опис
+            type: text
+            required: true
+          - name: image
+            label: Фото на тлі картки
+            description: Необов'язково. З фото картка стає темною, без фото — білою.
+            type: image
+      - name: cta
+        label: Блок «Find out the price»
+        type: object
+        required: true
+        fields:
+          - name: title
+            label: Заголовок
+            type: string
+            required: true
+          - name: button
+            label: Текст кнопки
+            type: string
+            required: true
+          - name: image
+            label: Фото на тлі
+            type: image
+            required: true
+
+  - name: contacts
+    label: Контакти
+    type: file
+    path: src/content/contacts.json
+    operations: { delete: false }
+    fields:
+      - name: phone
+        label: Телефон
+        description: Показується у блоці контактів. Телефон у шапці змінюється в розділі «Шапка».
+        type: string
+        required: true
+        pattern:
+          regex: '^\+?[0-9 ()\-]{10,25}$'
+          message: 'Введіть телефон, наприклад: +380 (97) 333-33-33'
+      - name: address
+        label: Адреса
+        description: Посилання на Google Maps створюється автоматично.
+        type: string
+        required: true
+      - name: email
+        label: Email
+        type: string
+        required: true
+        pattern:
+          regex: '^[^@\s]+@[^@\s]+\.[^@\s]+$'
+          message: 'Введіть email, наприклад: info@renova-house.ua'
+
+  - name: seo
+    label: SEO (пошук Google)
+    type: file
+    path: src/content/seo.json
+    operations: { delete: false }
+    fields:
+      - name: title
+        label: Заголовок сторінки
+        description: Назва у вкладці браузера та в результатах пошуку. Бажано до 60 символів.
+        type: string
+        required: true
+      - name: description
+        label: Опис для пошуку
+        description: Текст під назвою в результатах пошуку. Бажано до 160 символів.
+        type: text
+        required: true
