@@ -16,7 +16,7 @@ const Icon = icon as any; // SVG-імпорт як компонент — вст
 
 <!-- Service з UI Kit (рамку дає сітка) -->
 <article class="service">
-  {image && <Image class="service__bg" src={image} alt="" widths={[480, 960]} sizes="(min-width: 1440px) 25vw, (min-width: 744px) 50vw, 100vw" />}
+  {image && <Image class="service__bg" src={image} alt="" widths={[360, 480, 720, 960]} sizes="(min-width: 1440px) 25vw, (min-width: 744px) 50vw, 100vw" />}
   <div class="service__top">
     <Icon class="service__icon" aria-hidden="true" />
     <h3 class="service__title h2">{title}</h3>

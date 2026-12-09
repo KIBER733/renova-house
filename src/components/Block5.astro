@@ -21,7 +21,7 @@ const { cta } = trust;
     ))}
 
     <div class="trust__cell trust__cta" style={`--span-2: ${2 - trust.reasons.length % 2}; --span-4: ${4 - trust.reasons.length % 4}`}>
-      <Image class="trust__cta-bg" src={cta.image.src} alt={cta.image.alt} widths={[480, 960]} sizes="(min-width: 1024px) 25vw, 100vw" />
+      <Image class="trust__cta-bg" src={cta.image.src} alt={cta.image.alt} widths={[360, 480, 720, 960]} sizes="(min-width: 1440px) 25vw, (min-width: 744px) 50vw, 100vw" />
       <h3 class="trust__cta-title h2">{cta.title}</h3>
       <Button variant="reverse" data-open-form={cta.button.formTopic}>{cta.button.label}</Button>
     </div>

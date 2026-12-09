@@ -17,7 +17,7 @@ const { titleId, source } = Astro.props;
     <h2 class="h2" id={titleId}>{form.title}</h2>
     <!-- Пастка для ботів: люди це поле не бачать -->
     <div class="lead__trap" aria-hidden="true">
-      <input name="website" type="text" tabindex="-1" autocomplete="off" />
+      <input name="website" type="text" tabindex="-1" autocomplete="off" aria-label="Website" />
     </div>
 
     <div class="lead__content">

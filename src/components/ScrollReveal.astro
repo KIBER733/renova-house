@@ -1,7 +1,7 @@
 <!--
   Анімації при скролі (GSAP ScrollTrigger + SplitText):
   h1 / .h1          — рядки виїжджають вгору з-під маски;
-  інший текст у main — поява по словах (крім кнопок, посилань і вмісту [data-reveal]);
+  інший текст у main — поява по словах (крім кнопок, посилань, вмісту [data-reveal] і [data-no-reveal]);
   data-reveal       — блок з'являється сам;
   data-reveal-group — дочірні елементи (картки) по черзі, з верхнього лівого кута до нижнього правого;
   data-counter      — число рахує від 0.
@@ -14,7 +14,7 @@
     .js [data-reveal]:not([data-revealed]),
     .js [data-reveal-group] > :not([data-revealed]),
     .js main :is(h1, h2, h3, p, li, dt, dd, blockquote, .h1, .h2, .subtitle, .body, .caption):not(
-      [data-revealed], [data-counter], [data-field], a, button, a *, button *, [data-field] *, [data-reveal] *
+      [data-revealed], [data-counter], [data-field], a, button, a *, button *, [data-field] *, [data-reveal] *, [data-no-reveal] *
     ) { opacity: 0; }
   }
 </style>
@@ -37,7 +37,7 @@
   // Має збігатися із селектором у стилях вище
   const HEADING = 'h1, .h1';
   const TEXT = 'h1, h2, h3, p, li, dt, dd, blockquote, .h1, .h2, .subtitle, .body, .caption';
-  const SKIP = '[data-counter], [data-field], a, button, a *, button *, [data-field] *, [data-reveal] *';
+  const SKIP = '[data-counter], [data-field], a, button, a *, button *, [data-field] *, [data-reveal] *, [data-no-reveal] *';
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

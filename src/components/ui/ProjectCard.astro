@@ -16,7 +16,7 @@ const { index, active, hidden, project, labels } = Astro.props;
   <span class="project__media">
     {[[project.before, labels.before], [project.after, labels.after]].map(([src, label]) => (
       <span class="project__photo">
-        <Image src={src as ImageMetadata} alt="" widths={[480, 960]} sizes="(min-width: 1024px) 25vw, 100vw" />
+        <Image src={src as ImageMetadata} alt="" widths={[360, 480, 720, 960]} sizes="(min-width: 1440px) 25vw, (min-width: 744px) 50vw, 100vw" />
         <span class="project__label body">{label}</span>
       </span>
     ))}

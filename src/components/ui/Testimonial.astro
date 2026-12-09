@@ -20,11 +20,11 @@ const { item, playIcon, playLabel } = Astro.props;
 <!-- VideoTestimonial / TextTestimonial з UI Kit -->
 <article class:list={['review', `review--${item.kind}`]} data-extra={item.extra ? '' : undefined} hidden={item.extra}>
   <div class="review__content">
-    <Image class="review__photo" src={item.photo} alt="" widths={[480, 960]} sizes="(min-width: 1024px) 25vw, 100vw" />
+    <Image class="review__photo" src={item.photo} alt="" widths={[360, 480, 720, 960]} sizes="(min-width: 1440px) 25vw, (min-width: 744px) 50vw, 100vw" />
 
     {item.kind === 'video' && item.cover && (
       <button class="review__video" type="button" data-open-video={item.youtubeId} aria-label={playLabel}>
-        <Image class="review__photo" src={item.cover} alt="" widths={[480, 960]} sizes="(min-width: 1024px) 25vw, 100vw" />
+        <Image class="review__photo" src={item.cover} alt="" widths={[360, 480, 720, 960]} sizes="(min-width: 1440px) 25vw, (min-width: 744px) 50vw, 100vw" />
         <img class="review__play" src={playIcon.src} width={playIcon.width} height={playIcon.height} alt="" />
       </button>
     )}

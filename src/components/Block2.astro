@@ -17,7 +17,7 @@ import xp from '../data/xp';
       <div class="xp__cell">
         {cell.type === 'figure' && <Figure value={cell.value} label={cell.label} />}
         {cell.type === 'image' && (
-          <Image class="xp__image" src={cell.src} alt={cell.alt} widths={[480, 960]} sizes="(min-width: 1024px) 25vw, 50vw" />
+          <Image class="xp__image" src={cell.src} alt={cell.alt} widths={[360, 480, 720, 960]} sizes="(min-width: 1024px) 25vw, 50vw" />
         )}
       </div>
     ))}

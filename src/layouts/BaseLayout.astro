@@ -7,6 +7,8 @@ import nav from '../data/navbar';
 import { withBase } from '../utils/url';
 import CookieBanner from '../components/CookieBanner.astro';
 import ScrollReveal from '../components/ScrollReveal.astro';
+import outfitFont from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url';
+import interFont from '@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url';
 
 interface Props {
   /** Назва сторінки; без неї — головна (src/content/seo.json) */
@@ -61,6 +63,10 @@ const jsonLd = isHome && {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline>document.documentElement.classList.add('js');</script>
+
+    <!-- Шрифти потрібні першому екрану: качаємо одразу, а не після CSS -->
+    <link rel="preload" href={outfitFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interFont} as="font" type="font/woff2" crossorigin />
 
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />

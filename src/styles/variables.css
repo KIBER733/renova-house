@@ -94,6 +94,8 @@
   --duration-swipe: 1s;    /* заливка кнопки */
   --duration-menu: 0.5s;   /* розгортання меню */
   --duration-reveal: 0.6s; /* поява елементів */
+  --duration-mask: 0.8s;   /* рядок заголовка з-під маски */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --reveal-shift: 30px;    /* зсув при появі */
   --reveal-stagger: 0.1s;  /* затримка між елементами */
 }

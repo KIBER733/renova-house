@@ -12,7 +12,7 @@ const { number, title, text, image } = Astro.props;
 
 <!-- Reason з UI Kit (рамку дає сітка). З image — темний варіант з фото 30% -->
 <article class:list={['reason', { 'reason--dark': image }]}>
-  {image && <Image class="reason__bg" src={image} alt="" widths={[480, 960]} sizes="(min-width: 1024px) 25vw, 100vw" />}
+  {image && <Image class="reason__bg" src={image} alt="" widths={[360, 480, 720, 960]} sizes="(min-width: 1440px) 25vw, (min-width: 744px) 50vw, 100vw" />}
   <div class="reason__top">
     <h3 class="reason__title h2">{title}</h3>
     <span class="reason__number subtitle">{number}</span>

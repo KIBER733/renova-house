@@ -11,10 +11,14 @@ const { labels, projects, testimonials } = results;
 const VISIBLE = 4;
 
 // Великі фото для слайдера (оптимізовані на збірці), передаються в скрипт
+const big = async (src: ImageMetadata) => {
+  const img = await getImage({ src, widths: [640, 960, 1280, 1920], format: 'webp' });
+  return { src: img.src, srcset: img.srcSet.attribute };
+};
 const slides = await Promise.all(
   projects.map(async (p) => ({
-    before: (await getImage({ src: p.before, width: 1920, format: 'webp' })).src,
-    after: (await getImage({ src: p.after, width: 1920, format: 'webp' })).src,
+    before: await big(p.before),
+    after: await big(p.after),
     type: p.type,
     typeLower: p.type.toLowerCase(),
     timeline: p.timeline,
@@ -168,7 +172,8 @@ const SmileIcon = testimonials.more.icon as any;
 </style>
 
 <script>
-  type Slide = { before: string; after: string; type: string; typeLower: string; timeline: string; budget: string; title: string; scope: string };
+  type Pic = { src: string; srcset: string };
+  type Slide = { before: Pic; after: Pic; type: string; typeLower: string; timeline: string; budget: string; title: string; scope: string };
 
   // Проєкти: клік по картці → фото до/після і характеристики зверху
   const root = document.querySelector<HTMLElement>('[data-results]')!;
@@ -182,8 +187,11 @@ const SmileIcon = testimonials.more.icon as any;
       const s = slides[Number(card.dataset.project)];
       cards.forEach((c) => c.setAttribute('aria-pressed', String(c === card)));
 
-      compare.querySelector<HTMLImageElement>('[data-before]')!.src = s.before;
-      compare.querySelector<HTMLImageElement>('[data-after]')!.src = s.after;
+      ([['[data-before]', s.before], ['[data-after]', s.after]] as const).forEach(([sel, pic]) => {
+        const img = compare.querySelector<HTMLImageElement>(sel)!;
+        img.srcset = pic.srcset;
+        img.src = pic.src;
+      });
       compare.querySelector<HTMLInputElement>('.compare__range')!.value = '50';
       compare.style.setProperty('--pos', '50%');
 

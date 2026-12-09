@@ -5,19 +5,19 @@ import hero from '../data/hero';
 ---
 
 <section class="hero">
-  <Image class="hero__bg" src={hero.image.src} alt={hero.image.alt} widths={[1280, 1920, 2560]} sizes="100vw" loading="eager" fetchpriority="high" />
+  <Image class="hero__bg" src={hero.image.src} alt={hero.image.alt} widths={[828, 1280, 1920, 2560]} sizes="100vw" loading="eager" fetchpriority="high" />
 
-  <div class="hero__inner container">
+  <div class="hero__inner container" data-no-reveal>
     <h1 class="hero__title h1">
-      {hero.title.map((line) => <span>{line} </span>)}
+      {hero.title.map((line, i) => <span style={`--i: ${i}`}>{line} </span>)}
     </h1>
 
     <div class="hero__info">
-      <p class="hero__text subtitle">{hero.text}</p>
-      <ul class="hero__options">
+      <p class="hero__text subtitle" style="--i: 1">{hero.text}</p>
+      <ul class="hero__options" style="--i: 2">
         {hero.options.map((option) => <li class="hero__option body"><span>{option}</span></li>)}
       </ul>
-      <div class="hero__buttons">
+      <div class="hero__buttons" style="--i: 3">
         <Button variant="reverse" data-open-form={hero.buttons.primary.formTopic}>{hero.buttons.primary.label}</Button>
         <Button variant="ghost" href={hero.buttons.ghost.href}>{hero.buttons.ghost.label}</Button>
       </div>
@@ -94,6 +94,25 @@ import hero from '../data/hero';
     margin-top: calc((1em * var(--body-lh) - var(--space-10)) / 2);
     background: var(--color-brand);
   }
+
+  /* Поява першого екрана — на CSS, щоб не чекати JS (швидкий LCP):
+     рядки заголовка виїжджають з-під маски, контент проявляється знизу */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__title span {
+      animation: hero-line var(--duration-mask) var(--ease-out) backwards;
+      animation-delay: calc(var(--i) * var(--reveal-stagger));
+    }
+    .hero__info > * {
+      animation: hero-up var(--duration-reveal) var(--ease-out) backwards;
+      animation-delay: calc(var(--duration-reveal) / 2 + var(--i) * var(--reveal-stagger));
+    }
+  }
+  /* Рамка обрізання стоїть на місці, текст рухається — ефект маски */
+  @keyframes hero-line {
+    from { transform: translateY(100%); clip-path: inset(-20% -10% 100% -10%); }
+    to { transform: none; clip-path: inset(-20% -10% 0 -10%); }
+  }
+  @keyframes hero-up { from { opacity: 0; transform: translateY(var(--reveal-shift)); } }
 
   /* Mobile: кнопки одна під одною на всю ширину */
   .hero__buttons {

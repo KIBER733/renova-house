@@ -1,17 +1,19 @@
 ---
 interface Props {
-  before: string;
-  after: string;
+  before: { src: string; srcset: string };
+  after: { src: string; srcset: string };
   labels: { before: string; after: string; sliderLabel: string };
   dragIcon: ImageMetadata;
 }
 const { before, after, labels, dragIcon } = Astro.props;
+// Ширина: на desktop — поруч з описом (--aside-width + відступи), інакше на всю ширину
+const SIZES = '(min-width: 1440px) calc(100vw - 726px), 100vw';
 ---
 
 <!-- Порівняння до/після з ComparisonSlider з UI Kit -->
 <div class="compare" style="--pos: 50%">
-  <img class="compare__img" data-before src={before} alt={labels.before} />
-  <img class="compare__img compare__img--after" data-after src={after} alt={labels.after} />
+  <img class="compare__img" data-before src={before.src} srcset={before.srcset} sizes={SIZES} alt={labels.before} loading="lazy" decoding="async" />
+  <img class="compare__img compare__img--after" data-after src={after.src} srcset={after.srcset} sizes={SIZES} alt={labels.after} loading="lazy" decoding="async" />
 
   <div class="compare__labels subtitle" aria-hidden="true">
     <span>{labels.before}</span><span>{labels.after}</span>
