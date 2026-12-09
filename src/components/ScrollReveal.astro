@@ -115,7 +115,7 @@
       roots.forEach((el) => {
         if (el.matches(HEADING)) {
           // Маска: рядки виїжджають вгору
-          const split = SplitText.create(el, { type: 'lines', mask: 'lines' });
+          const split = SplitText.create(el, { type: 'lines', mask: 'lines', aria: 'none' });
           gsap.set(split.lines, { yPercent: 100 });
           done(el);
           once(el, () =>
@@ -129,7 +129,7 @@
           );
         } else {
           // По словах. Без revert: повернення розмітки після анімації давало стрибок тексту
-          const split = SplitText.create(el, { type: 'words', tag: 'span' });
+          const split = SplitText.create(el, { type: 'words', tag: 'span', aria: 'none' } // без aria: текст і посилання читаються як є);
           gsap.set(split.words, { display: 'inline-block', opacity: 0, yPercent: 50 });
           done(el);
           once(el, () =>

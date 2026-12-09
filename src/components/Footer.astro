@@ -23,7 +23,7 @@ import footer from '../data/footer';
     <a class="footer__developer caption link" href={footer.developer.href} target="_blank" rel="noopener">{footer.developer.label}</a>
   </div>
 
-  <p class="footer__brand" aria-hidden="true">{footer.brand}</p>
+  <div class="footer__brand" aria-hidden="true" data-text={footer.brand}></div>
 </footer>
 
 <style>
@@ -81,6 +81,7 @@ import footer from '../data/footer';
   .footer__meta { color: var(--color-300); }
 
   /* Великий напис, обрізаний знизу */
+  .footer__brand::before { content: attr(data-text); }
   .footer__brand {
     position: relative;
     z-index: 0;

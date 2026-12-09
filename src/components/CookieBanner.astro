@@ -4,7 +4,7 @@ import cookies from '../data/cookies';
 ---
 
 <!-- CookieBanner: показується, доки користувач не обрав Accept / Decline -->
-<div class="cookie" data-cookie-banner data-key={cookies.storageKey} role="dialog" aria-live="polite" hidden>
+<div class="cookie" data-cookie-banner data-key={cookies.storageKey} role="dialog" aria-label={cookies.label} aria-live="polite" hidden>
   <p class="body">
     {cookies.text} <a class="cookie__link link" href={cookies.link.href}>{cookies.link.label}</a>.
   </p>
