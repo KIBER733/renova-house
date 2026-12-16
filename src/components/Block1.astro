@@ -6,6 +6,8 @@ import hero from '../data/hero';
 
 <section class="hero">
   <Image class="hero__bg" src={hero.image.src} alt={hero.image.alt} widths={[828, 1280, 1920, 2560]} sizes="100vw" loading="eager" fetchpriority="high" />
+  <!-- Відео поверх фото: фото видно одразу, відео — коли завантажиться. Запускає скрипт (не при reduced motion) -->
+  <video class="hero__bg" src={hero.video} muted loop playsinline preload="none" aria-hidden="true" data-hero-video></video>
 
   <div class="hero__inner container" data-no-reveal>
     <h1 class="hero__title h1">
@@ -154,3 +156,11 @@ import hero from '../data/hero';
     .hero__text { text-align: justify; }
   }
 </style>
+
+<script>
+  const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+  if (video && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    video.muted = true; // для автозапуску в мобільних браузерах
+    video.play().catch(() => {}); // заборонено автозапуск — лишається фото
+  }
+</script>

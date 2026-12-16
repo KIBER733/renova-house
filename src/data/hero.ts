@@ -1,8 +1,10 @@
 import content from '../content/hero.json'; // редагується в адмінці
 import { image } from '../utils/image';
+import { withBase } from '../utils/url';
 
 export default {
-  image: { src: image(content.image), alt: content.imageAlt ?? '' },
+  image: { src: image(content.image), alt: content.imageAlt ?? '' }, // показується, поки вантажиться відео
+  video: withBase('/videos/hero.mp4'), // фонове відео, public/videos
   title: content.title.split('\n').map((line) => line.trim()).filter(Boolean), // рядок поля = рядок заголовка
   text: content.text,
   options: [
