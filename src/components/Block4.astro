@@ -5,7 +5,11 @@ import Specs from './ui/Specs.astro';
 import ProjectCard from './ui/ProjectCard.astro';
 import Testimonial from './ui/Testimonial.astro';
 import Button from './ui/Button.astro';
-import results from '../data/results';
+import resultsData from '../data/results';
+import { getLocale } from '../utils/i18n';
+
+const locale = getLocale(Astro.url);
+const results = resultsData(locale);
 
 const { labels, projects, testimonials } = results;
 const VISIBLE = 4;

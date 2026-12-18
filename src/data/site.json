@@ -1,6 +1,12 @@
 {
-  "lang": "en",
-  "locale": "en_US",
+  "lang": {
+    "en": "en",
+    "uk": "uk"
+  },
+  "locale": {
+    "en": "en_US",
+    "uk": "uk_UA"
+  },
   "name": "Renova House",
   "titleTemplate": "%s | Renova House",
   "themeColor": "#111111",
@@ -9,11 +15,17 @@
     "src": "/og-image.png",
     "width": 1200,
     "height": 630,
-    "alt": "Renova House — turnkey apartment renovation in Kyiv"
+    "alt": {
+      "en": "Renova House — turnkey apartment renovation in Kyiv",
+      "uk": "Renova House — ремонт квартир під ключ у Києві"
+    }
   },
   "business": {
     "type": "HomeAndConstructionBusiness",
-    "description": "Turnkey apartment renovation under contract, with stage-by-stage payments and an acceptance act for every stage.",
+    "description": {
+      "en": "Turnkey apartment renovation under contract, with stage-by-stage payments and an acceptance act for every stage.",
+      "uk": "Ремонт квартир під ключ за договором, з поетапною оплатою та актом приймання на кожному етапі."
+    },
     "address": {
       "addressLocality": "Kyiv",
       "addressCountry": "UA"
@@ -21,5 +33,10 @@
     "openingHours": "Mo-Sa 09:00-19:00",
     "areaServed": "Kyiv"
   },
-  "sitemap": ["/", "/privacy/"]
+  "sitemap": [
+    "/",
+    "/privacy/",
+    "/uk/",
+    "/uk/privacy/"
+  ]
 }

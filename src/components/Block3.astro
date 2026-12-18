@@ -3,7 +3,11 @@ import { Image } from 'astro:assets';
 import ServiceCard from './ui/ServiceCard.astro';
 import Button from './ui/Button.astro';
 import Carousel from './ui/Carousel.astro';
-import services from '../data/services';
+import servicesData from '../data/services';
+import { getLocale } from '../utils/i18n';
+
+const locale = getLocale(Astro.url);
+const services = servicesData(locale);
 const { cta } = services;
 const CtaIcon = cta.icon as any;
 ---

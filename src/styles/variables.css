@@ -11,7 +11,7 @@
   --color-error: #db5a5c;
 
   /* Шрифти */
-  --font-heading: 'Outfit Variable', system-ui, sans-serif;
+  --font-heading: 'Outfit Variable', 'Inter Tight Variable', system-ui, sans-serif; /* Inter Tight — для кирилиці (в Outfit її немає) */
   --font-body: 'Inter Tight Variable', system-ui, sans-serif;
 
   /* Стилі тексту (mobile) */
@@ -64,6 +64,7 @@
   --card-text-width: 360px;    /* текст картки Service */
   --cta-title-width: 300px;    /* заголовок CTA-картки */
   --cta-image-opacity: 0.3;
+  --locale-divider-opacity: 0.5; /* риска між UA | EN */
   --media-ratio: 16 / 9;       /* усі фото й відео */
   --line-thick: 2px;           /* лінія слайдера до/після, ліва лінія цитати */
   --dot-size: 4px;             /* розділювач тегів у картці проєкту */

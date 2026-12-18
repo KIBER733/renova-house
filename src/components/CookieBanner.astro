@@ -1,6 +1,10 @@
 ---
 import Button from './ui/Button.astro';
-import cookies from '../data/cookies';
+import cookiesData from '../data/cookies';
+import { getLocale } from '../utils/i18n';
+
+const locale = getLocale(Astro.url);
+const cookies = cookiesData(locale);
 ---
 
 <!-- CookieBanner: показується, доки користувач не обрав Accept / Decline -->

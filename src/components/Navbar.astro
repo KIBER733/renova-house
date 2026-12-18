@@ -1,6 +1,13 @@
 ---
 import SocialButton from './ui/SocialButton.astro';
-import nav from '../data/navbar';
+import navData from '../data/navbar';
+import { getLocale, localePath, pagePath } from '../utils/i18n';
+
+const locale = getLocale(Astro.url);
+const nav = navData(locale);
+// Та сама сторінка іншою мовою; з 404 — на головну
+const path = pagePath(Astro.url);
+const localeTarget = path.startsWith('/404') ? '/' : path;
 
 interface Props {
   /** light — темні логотип і кнопки на білому фоні (сторінка 404) */
@@ -17,6 +24,21 @@ const Logo = nav.logo.src as any;
     </a>
 
     <div class="navbar__actions">
+      <nav class="locale" aria-label={nav.locale.label}>
+        {nav.locale.items.map((l, i) => (
+          <>
+            {i > 0 && <span class="locale__divider" aria-hidden="true" />}
+            <a
+              class:list={['locale__link', { 'locale__link--active': l.code === locale }]}
+              href={localePath(l.code, localeTarget)}
+              hreflang={l.code}
+              lang={l.code}
+              aria-label={l.name}
+              aria-current={l.code === locale ? 'page' : undefined}
+            >{l.label}</a>
+          </>
+        ))}
+      </nav>
       <a class="navbar__phone link" href={nav.phone.href}>{nav.phone.label}</a>
       <button
         class="navbar__toggle"
@@ -84,8 +106,26 @@ const Logo = nav.logo.src as any;
   .navbar__actions {
     display: flex;
     align-items: center;
-    gap: var(--space-40);
+    gap: var(--space-20);
   }
+
+  /* Перемикач мови: UA | EN, активна — кольором бренду */
+  .locale {
+    display: flex;
+    align-items: center;
+    gap: var(--space-10);
+    font-size: var(--nav-size);
+    line-height: var(--nav-lh);
+  }
+  .locale__divider {
+    width: 1px;
+    height: 1em;
+    background: var(--nav-fg);
+    opacity: var(--locale-divider-opacity);
+  }
+  .locale__link { transition: color var(--duration); }
+  .locale__link:hover,
+  .locale__link--active { color: var(--color-brand); }
 
   .navbar__phone,
   .menu__phone {
@@ -189,6 +229,7 @@ const Logo = nav.logo.src as any;
   }
 
   @media (min-width: 1024px) {
+    .navbar__actions { gap: var(--space-40); }
     .navbar__phone { display: block; }
 
     /* Desktop — панель зверху */

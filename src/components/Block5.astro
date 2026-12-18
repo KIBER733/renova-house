@@ -3,7 +3,11 @@ import { Image } from 'astro:assets';
 import ReasonCard from './ui/ReasonCard.astro';
 import Button from './ui/Button.astro';
 import Carousel from './ui/Carousel.astro';
-import trust from '../data/trust';
+import trustData from '../data/trust';
+import { getLocale } from '../utils/i18n';
+
+const locale = getLocale(Astro.url);
+const trust = trustData(locale);
 const { cta } = trust;
 ---
 

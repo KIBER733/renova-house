@@ -1,14 +1,18 @@
 ---
 import '../styles/global.css';
 import site from '../data/site.json';
-import seo from '../content/seo.json';
-import contacts from '../content/contacts.json';
-import nav from '../data/navbar';
+import seoEn from '../content/seo.json';
+import seoUk from '../content/uk/seo.json';
+import contactsEn from '../content/contacts.json';
+import contactsUk from '../content/uk/contacts.json';
+import navData from '../data/navbar';
 import { withBase } from '../utils/url';
+import { getLocale, localePath, locales, pagePath } from '../utils/i18n';
 import CookieBanner from '../components/CookieBanner.astro';
 import ScrollReveal from '../components/ScrollReveal.astro';
 import outfitFont from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url';
 import interFont from '@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url';
+import interCyrillicFont from '@fontsource-variable/inter-tight/files/inter-tight-cyrillic-wght-normal.woff2?url';
 
 interface Props {
   /** Назва сторінки; без неї — головна (src/content/seo.json) */
@@ -19,6 +23,11 @@ interface Props {
 }
 const { title, description, noindex = false } = Astro.props;
 
+const locale = getLocale(Astro.url);
+const seo = { en: seoEn, uk: seoUk }[locale];
+const contacts = { en: contactsEn, uk: contactsUk }[locale];
+const nav = navData(locale);
+
 const isHome = !title;
 const pageTitle = isHome ? seo.title : site.titleTemplate.replace('%s', title);
 const pageDescription = description ?? seo.description;
@@ -26,6 +35,9 @@ const pageDescription = description ?? seo.description;
 const base = Astro.site ?? Astro.url; // site з astro.config
 const canonical = new URL(Astro.url.pathname, base);
 const ogImage = new URL(withBase(site.ogImage.src), base);
+// Та сама сторінка іншими мовами — для пошуковиків
+const path = pagePath(Astro.url);
+const alternates = locales.map((l) => ({ lang: site.lang[l], href: new URL(localePath(l, path), base).href }));
 
 // Структуровані дані для пошуковиків — лише на головній
 const jsonLd = isHome && {
@@ -34,16 +46,16 @@ const jsonLd = isHome && {
     {
       '@type': 'WebSite',
       '@id': new URL(withBase('/#website'), base).href,
-      url: new URL(withBase('/'), base).href,
+      url: new URL(localePath(locale, '/'), base).href,
       name: site.name,
-      inLanguage: site.lang,
+      inLanguage: site.lang[locale],
     },
     {
       '@type': site.business.type,
       '@id': new URL(withBase('/#business'), base).href,
       name: site.name,
-      description: site.business.description,
-      url: new URL(withBase('/'), base).href,
+      description: site.business.description[locale],
+      url: new URL(localePath(locale, '/'), base).href,
       image: ogImage.href,
       logo: new URL(withBase(site.favicon), base).href,
       telephone: nav.phone.href.replace('tel:', ''),
@@ -58,7 +70,7 @@ const jsonLd = isHome && {
 ---
 
 <!doctype html>
-<html lang={site.lang}>
+<html lang={site.lang[locale]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -67,11 +79,14 @@ const jsonLd = isHome && {
     <!-- Шрифти потрібні першому екрану: качаємо одразу, а не після CSS -->
     <link rel="preload" href={outfitFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interFont} as="font" type="font/woff2" crossorigin />
+    {locale === 'uk' && <link rel="preload" href={interCyrillicFont} as="font" type="font/woff2" crossorigin />}
 
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
     {!noindex && <link rel="canonical" href={canonical} />}
+    {!noindex && alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={alternates.find((a) => a.lang === 'en')?.href} />}
     <link rel="sitemap" href={withBase('/sitemap.xml')} />
 
     <link rel="icon" type="image/png" sizes="64x64" href={withBase(site.favicon)} />
@@ -80,7 +95,8 @@ const jsonLd = isHome && {
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content={site.locale} />
+    <meta property="og:locale" content={site.locale[locale]} />
+    {locales.filter((l) => l !== locale).map((l) => <meta property="og:locale:alternate" content={site.locale[l]} />)}
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
@@ -89,14 +105,14 @@ const jsonLd = isHome && {
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content={String(site.ogImage.width)} />
     <meta property="og:image:height" content={String(site.ogImage.height)} />
-    <meta property="og:image:alt" content={site.ogImage.alt} />
+    <meta property="og:image:alt" content={site.ogImage.alt[locale]} />
 
     <!-- X / Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content={site.ogImage.alt} />
+    <meta name="twitter:image:alt" content={site.ogImage.alt[locale]} />
 
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>

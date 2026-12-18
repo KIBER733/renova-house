@@ -1,7 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import Button from './ui/Button.astro';
-import hero from '../data/hero';
+import heroData from '../data/hero';
+import { getLocale } from '../utils/i18n';
+
+const locale = getLocale(Astro.url);
+const hero = heroData(locale);
 ---
 
 <section class="hero">

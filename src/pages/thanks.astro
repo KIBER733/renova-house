@@ -2,7 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import Button from '../components/ui/Button.astro';
-import page from '../data/thanks';
+import pageData from '../data/thanks';
+import { getLocale } from '../utils/i18n';
+
+const locale = getLocale(Astro.url);
+const page = pageData(locale);
 ---
 
 <BaseLayout title={page.meta.title} description={page.meta.description} noindex>

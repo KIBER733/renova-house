@@ -1,7 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import Figure from './ui/Figure.astro';
-import xp from '../data/xp';
+import xpData from '../data/xp';
+import { getLocale } from '../utils/i18n';
+
+const locale = getLocale(Astro.url);
+const xp = xpData(locale);
 ---
 
 <section class="xp container" id="xp">

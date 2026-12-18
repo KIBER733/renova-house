@@ -1,6 +1,10 @@
 ---
 import SocialButton from './ui/SocialButton.astro';
-import footer from '../data/footer';
+import footerData from '../data/footer';
+import { getLocale } from '../utils/i18n';
+
+const locale = getLocale(Astro.url);
+const footer = footerData(locale);
 ---
 
 <footer class="footer container">

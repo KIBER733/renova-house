@@ -2,7 +2,11 @@
 import { Image } from 'astro:assets';
 import Accordion from './ui/Accordion.astro';
 import Button from './ui/Button.astro';
-import faq from '../data/faq';
+import faqData from '../data/faq';
+import { getLocale } from '../utils/i18n';
+
+const locale = getLocale(Astro.url);
+const faq = faqData(locale);
 const { help } = faq;
 ---
 

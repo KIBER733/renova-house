@@ -1,6 +1,10 @@
 ---
 import LeadForm from './ui/LeadForm.astro';
-import form from '../data/form';
+import formData from '../data/form';
+import { getLocale } from '../utils/i18n';
+
+const locale = getLocale(Astro.url);
+const form = formData(locale);
 ---
 
 <dialog class="overlay" id="form-overlay" aria-labelledby="form-overlay-title">

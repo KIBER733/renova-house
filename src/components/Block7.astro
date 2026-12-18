@@ -1,7 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import LeadForm from './ui/LeadForm.astro';
-import contact from '../data/contact';
+import contactData from '../data/contact';
+import { getLocale } from '../utils/i18n';
+
+const locale = getLocale(Astro.url);
+const contact = contactData(locale);
 ---
 
 <Image class="banner" data-reveal src={contact.banner.src} alt={contact.banner.alt} widths={[640, 960, 1280, 1920, 2560]} sizes="100vw" />

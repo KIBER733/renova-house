@@ -1,5 +1,9 @@
 ---
-import video from '../data/video';
+import videoData from '../data/video';
+import { getLocale } from '../utils/i18n';
+
+const locale = getLocale(Astro.url);
+const video = videoData(locale);
 ---
 
 <!-- Поп-ап відео: та сама схема, що й форма. Тригер — data-open-video="<YouTube ID>" -->

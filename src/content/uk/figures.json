@@ -1,0 +1,29 @@
+{
+  "items": [
+    {
+      "number": "12",
+      "unit": "років",
+      "description": "На ринку ремонту"
+    },
+    {
+      "number": "5",
+      "unit": "років",
+      "description": "Гарантія на роботи"
+    },
+    {
+      "number": "850",
+      "unit": "+",
+      "description": "Зданих квартир"
+    },
+    {
+      "number": "98",
+      "unit": "%",
+      "description": "Проєктів, завершених вчасно"
+    },
+    {
+      "number": "40",
+      "unit": "+",
+      "description": "Фахівців у штаті"
+    }
+  ]
+}
