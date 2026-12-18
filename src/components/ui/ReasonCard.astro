@@ -7,14 +7,14 @@ interface Props {
   text: string;
   image?: ImageMetadata;
 }
-const { number, title, text, image } = Astro.props;
+const { number, title, text, image } = Astro.props; // новий рядок у назві (\n) — перенос
 ---
 
 <!-- Reason з UI Kit (рамку дає сітка). З image — темний варіант з фото 30% -->
 <article class:list={['reason', { 'reason--dark': image }]}>
   {image && <Image class="reason__bg" src={image} alt="" widths={[360, 480, 720, 960]} sizes="(min-width: 1440px) 25vw, (min-width: 744px) 50vw, 100vw" />}
   <div class="reason__top">
-    <h3 class="reason__title h2">{title}</h3>
+    <h3 class="reason__title h2">{title.split("\n").map((line, i) => <>{i > 0 && <br />}{line}</>)}</h3>
     <span class="reason__number subtitle">{number}</span>
   </div>
   <p class="reason__text body">{text}</p>

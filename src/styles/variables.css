@@ -17,13 +17,13 @@
   /* Стилі тексту (mobile) */
   --h1-size: min(10.77vw, clamp(42px, calc(27.22px + 3.791vw), 100px)); /* плавно: 42px@390 → 100px@1920; вужче 390 — пропорційно екрану */
   --h1-weight: 500;
-  --h1-lh: 0.9;
+  --h1-lh: 1;
   --h1-ls: -0.07em;
 
   --h2-size: 30px;
   --h2-weight: 400;
-  --h2-lh: 0.9;
-  --h2-ls: -0.05em;
+  --h2-lh: 1;
+  --h2-ls: -0.03em;
 
   --subtitle-size: 18px;
   --subtitle-lh: 1.2;

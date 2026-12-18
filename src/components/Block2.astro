@@ -11,7 +11,7 @@ const xp = xpData(locale);
 <section class="xp container" id="xp">
   <div class="xp__headline">
     <h2 class="xp__title h1">
-      {xp.title.map((part) => <span class:list={["xp__line", { "xp__accent": "accent" in part }]}>{part.text}</span>)}
+      {xp.title.map((part) => <span class:list={["xp__line", { "xp__accent": "accent" in part, "xp__line--inline": "inline" in part }]}>{part.text}</span>)}
     </h2>
     <p class="xp__text subtitle">{xp.text}</p>
   </div>
@@ -45,6 +45,7 @@ const xp = xpData(locale);
 
   .xp__title { text-transform: uppercase; }
   .xp__line { display: block; }
+  .xp__line--inline { display: inline; }
   .xp__accent { color: var(--color-brand); }
 
   .xp__text { color: var(--color-400); }

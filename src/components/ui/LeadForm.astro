@@ -13,6 +13,7 @@ interface Props {
   source: keyof typeof form.sources;
 }
 const { titleId, source } = Astro.props;
+const topicId = `lead-${source}-topic`; // форма є і в поп-апі, і в блоці контактів
 ---
 
 <!-- Форма заявки: поп-ап і блок CTA. Кнопка активна, коли заповнено всі поля й обрано спосіб зв'язку -->
@@ -28,12 +29,24 @@ const { titleId, source } = Astro.props;
       <div class="lead__inputs">
         <input class="lead__field" name="name" type="text" autocomplete="name" required placeholder={form.fields.name.placeholder} aria-label={form.fields.name.placeholder} />
         <input class="lead__field" name="phone" type="tel" autocomplete="tel" required placeholder={form.fields.phone.placeholder} aria-label={form.fields.phone.placeholder} />
-        <div class="lead__select">
-          <select class="lead__field" name="topic" required aria-label={form.topic.placeholder}>
-            <option value="" disabled selected>{form.topic.placeholder}</option>
+        <!-- Dropdown з UI Kit. Значення — у прихованому select (його читає скрипт форми) -->
+        <div class="lead__select" data-select>
+          <select class="lead__native" name="topic" required tabindex="-1" aria-hidden="true">
+            <option value="" disabled selected></option>
             {form.topic.options.map((o) => <option value={o.value}>{o.label}</option>)}
           </select>
-          <img src={form.topic.icon.src} width={form.topic.icon.width} height={form.topic.icon.height} alt="" />
+          <button class="lead__field lead__trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls={topicId}>
+            <span class="lead__trigger-label" data-placeholder={form.topic.placeholder}>{form.topic.placeholder}</span>
+            <img src={form.topic.icon.src} width={form.topic.icon.width} height={form.topic.icon.height} alt="" />
+          </button>
+          <ul class="lead__options" id={topicId} role="listbox" aria-label={form.topic.placeholder} hidden data-no-reveal>
+            {form.topic.options.map((o) => (
+              <li class="lead__option" role="option" data-value={o.value} aria-selected="false" tabindex="-1">
+                <span>{o.label}</span>
+                <svg class="lead__check" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8l4 4 8-8" stroke="currentColor" /></svg>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 
@@ -123,20 +136,73 @@ const { titleId, source } = Astro.props;
   .lead__field::placeholder { color: var(--color-400); }
   .lead__field:hover,
   .lead__field:focus { border-color: var(--color-500); }
-  input.lead__field:not(:placeholder-shown):not(:focus):valid,
-  select.lead__field:valid { border-color: var(--color-brand); }
+  input.lead__field:not(:placeholder-shown):not(:focus):valid { border-color: var(--color-brand); }
   /* Input/Error: невірне ім'я чи телефон */
   input.lead__field:not(:placeholder-shown):not(:focus):invalid { border-color: var(--color-error); color: var(--color-error); }
 
+  /* Dropdown з UI Kit: Default / Hover / Pressed / Filled */
   .lead__select { position: relative; width: 100%; }
-  .lead__select select { padding-right: calc(var(--space-20) * 2 + var(--icon-size)); cursor: pointer; }
-  .lead__select img {
+  .lead__native {
     position: absolute;
-    top: calc(50% - var(--icon-size) / 2);
-    right: var(--space-20);
-    transform: rotate(180deg);
+    width: 1px;
+    height: 1px;
+    opacity: 0;
     pointer-events: none;
   }
+  .lead__trigger {
+    display: flex;
+    align-items: center;
+    gap: var(--space-10);
+    text-align: left;
+    color: var(--color-400);
+    cursor: pointer;
+  }
+  .lead__trigger:focus-visible { border-color: var(--color-500); }
+  .lead__select[data-filled] .lead__trigger { border-color: var(--color-brand); color: var(--color-500); }
+  .lead__trigger-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lead__trigger img { flex-shrink: 0; transform: rotate(180deg); transition: transform var(--duration); }
+  /* Відкритий: рамка бренду, риска під заголовком, стрілка вгору */
+  .lead__trigger[aria-expanded='true'],
+  .lead__select[data-filled] .lead__trigger[aria-expanded='true'] {
+    border-color: var(--color-brand);
+    color: var(--color-500);
+  }
+  .lead__trigger[aria-expanded='true'] img { transform: none; }
+
+  .lead__options {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: var(--color-100);
+    border: 1px solid var(--color-brand);
+    border-top: 0;
+  }
+  .lead__options[hidden] { display: none; }
+
+  /* Option з UI Kit */
+  .lead__option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-10);
+    padding: calc(var(--space-10) - 1px);
+    border: 1px solid transparent;
+    font-size: var(--body-size);
+    line-height: var(--body-lh);
+    color: var(--color-500);
+    cursor: pointer;
+    outline: none;
+  }
+  .lead__option span { flex: 1; }
+  .lead__option:hover,
+  .lead__option:focus-visible { border-color: var(--color-brand); }
+  .lead__check { display: none; flex-shrink: 0; }
+  .lead__option[aria-selected='true'] { background: var(--color-brand); color: var(--color-100); }
+  .lead__option[aria-selected='true'] .lead__check { display: block; }
 
   .lead__contacts {
     width: 100%;
@@ -192,6 +258,50 @@ const { titleId, source } = Astro.props;
     let sending = false;
     const topic = form.elements.namedItem('topic') as HTMLSelectElement;
 
+    // Dropdown: кнопка + список; значення пишемо в прихований select
+    const select = form.querySelector<HTMLElement>('[data-select]')!;
+    const trigger = select.querySelector<HTMLButtonElement>('.lead__trigger')!;
+    const label = select.querySelector<HTMLElement>('.lead__trigger-label')!;
+    const list = select.querySelector<HTMLElement>('[role="listbox"]')!;
+    const options = [...list.querySelectorAll<HTMLElement>('[role="option"]')];
+
+    const syncTopic = () => {
+      const current = options.find((o) => o.dataset.value === topic.value);
+      options.forEach((o) => o.setAttribute('aria-selected', String(o === current)));
+      label.textContent = current ? current.textContent!.trim() : label.dataset.placeholder!;
+      select.toggleAttribute('data-filled', !!current);
+    };
+    const setListOpen = (open: boolean, focus = true) => {
+      list.hidden = !open;
+      trigger.setAttribute('aria-expanded', String(open));
+      if (open) (options.find((o) => o.dataset.value === topic.value) ?? options[0]).focus();
+      else if (focus) trigger.focus();
+    };
+    const choose = (option: HTMLElement) => {
+      topic.value = option.dataset.value!;
+      topic.dispatchEvent(new Event('change', { bubbles: true }));
+      setListOpen(false);
+    };
+
+    trigger.addEventListener('click', () => setListOpen(list.hidden));
+    trigger.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); setListOpen(true); }
+    });
+    options.forEach((o, i) => {
+      o.addEventListener('click', () => choose(o));
+      o.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          options[(i + (e.key === 'ArrowDown' ? 1 : options.length - 1)) % options.length].focus();
+        } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(o); }
+        else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); setListOpen(false); }
+        else if (e.key === 'Tab') setListOpen(false, false);
+      });
+    });
+    document.addEventListener('click', (e) => {
+      if (!list.hidden && !select.contains(e.target as Node)) setListOpen(false, false);
+    });
+
     const name = form.elements.namedItem('name') as HTMLInputElement;
     const phone = form.elements.namedItem('phone') as HTMLInputElement;
 
@@ -208,6 +318,7 @@ const { titleId, source } = Astro.props;
 
     // Кнопка активна лише коли: коректні ім'я й телефон, тема і спосіб зв'язку
     const update = () => {
+      syncTopic();
       name.setCustomValidity(isName(name.value) ? '' : 'invalid');
       phone.setCustomValidity(isPhone(phone.value) ? '' : 'invalid');
       const data = new FormData(form);

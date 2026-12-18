@@ -6,7 +6,7 @@ interface Props {
 const { variant = 'dark' } = Astro.props;
 ---
 
-<span class:list={['tag', 'body', `tag--${variant}`]}><slot /></span>
+<span class:list={['tag', 'body', `tag--${variant}`]}><span><slot /></span></span>
 
 <style>
   .tag {

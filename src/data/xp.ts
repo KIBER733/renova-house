@@ -12,7 +12,7 @@ const text = {
     alts: ['Dining area with chandelier and marble table', 'Bright kitchen with wooden island', 'Modern kitchen with dark cabinets'],
   },
   uk: {
-    title: [{ text: 'Досвід', accent: true }, { text: 'який можна перевірити' }],
+    title: [{ text: 'Досвід, ', accent: true, inline: true }, { text: 'який', inline: true }, { text: 'можна перевірити' }],
     text: 'Працюємо за договором, з поетапною оплатою та актом приймання на кожному етапі.',
     alts: ['Обідня зона з люстрою та мармуровим столом', 'Світла кухня з дерев’яним островом', 'Сучасна кухня з темними фасадами'],
   },
